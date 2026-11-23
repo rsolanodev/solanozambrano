@@ -2,7 +2,7 @@
 
 Guía de referencia para trabajar en **SolanoZambrano**, la web familiar de los Solano Zambrano. Reúne un selector de perfiles y un espacio propio para cada miembro de la familia. El tono es cálido y cuidado; la interfaz es Mobile-First y visual.
 
-Estado actual: solo el espacio de **Alaia** está construido (`/alaia` y su app de animales). Los demás perfiles aparecen como “Muy pronto”.
+Estado actual: el espacio de **Alaia** está construido (`/alaia`) con dos apps: **Animales** y **Mi cuerpo**. Los demás perfiles aparecen como “Muy pronto”.
 
 ---
 
@@ -26,11 +26,11 @@ Cómo leer la tabla:
 ### Alaia y la Lengua de Signos Española (LSE)
 
 - Alaia es sorda; la LSE es parte central de su espacio, no decoración.
-- Cada animal incluye el signo de la Fundación CNSE y se abre con “Ver signo LSE”.
+- Cada animal y cada parte del cuerpo incluye el signo de la Fundación CNSE: en Animales se abre con “Ver signo LSE” y en Mi cuerpo alterna con “Ver dibujo”.
 - Ningún contenido debe depender solo del sonido: si algo se explica con audio, debe tener equivalente visual (imagen, signo, texto o estado visible).
-- El audio nunca suena sin un toque. El vídeo va mudo y en bucle.
+- El audio nunca suena sin un toque. El vídeo va mudo y en bucle. Mi cuerpo no reproduce audio ni vídeo.
 - La familia está aprendiendo LSE: mantén el vocabulario visible y correcto, usa “LSE” (no “lenguaje de señas”) y no inventes signos. Si un signo no existe en la fuente CNSE, avisa y propón alternativas.
-- Conserva la atribución y la licencia CC BY-NC-SA de los signos en `/alaia/animales/creditos`.
+- Conserva la atribución y la licencia CC BY-NC-SA de los signos en `/alaia/animales/creditos` y `/alaia/cuerpo/creditos`, una ruta por app.
 
 ---
 
@@ -59,23 +59,28 @@ Cómo leer la tabla:
 | Ruta | Pantalla | Estado |
 | --- | --- | --- |
 | `/` | Selector familiar (5 perfiles) | Activo |
-| `/alaia` | Launcher “Mundo de Alaia” | Activo |
+| `/alaia` | Launcher “Mundo de Alaia” (2 apps) | Activo |
 | `/alaia/animales` | Cuadrícula de 22 animales | Activo |
-| `/alaia/animales/creditos` | Fuentes y licencias | Activo |
+| `/alaia/animales/creditos` | Fuentes y licencias de Animales | Activo |
+| `/alaia/cuerpo` | Cuadrícula de 14 partes del cuerpo | Activo |
+| `/alaia/cuerpo/creditos` | Fuentes y licencias de Mi cuerpo | Activo |
 
-El catálogo tiene 22 animales: 9 de granja, 4 mascotas y 9 salvajes.
+El catálogo de animales tiene 22 animales: 9 de granja, 4 mascotas y 9 salvajes. El catálogo de Mi cuerpo tiene 14 partes, de la cabeza a los pies; `culo`, `pene` y `vulva` quedan fuera de esta entrega.
 
 ---
 
 ## Arquitectura
 
 - `src/lib/profiles.ts`: fuente de verdad de los perfiles. Añade `href` solo cuando la ruta exista; sin `href`, la tarjeta se muestra deshabilitada como “Muy pronto”.
-- `src/lib/alaia-apps.ts`: apps del launcher de Alaia.
+- `src/lib/alaia-apps.ts`: apps del launcher de Alaia, con logo, descripción y chips por app.
 - `src/lib/alaia-animals.json`: fuente de verdad de animales, medios y créditos. `alaia-animals.ts` expone los tipos y helpers.
+- `src/lib/alaia-body.json`: fuente de verdad de las 14 partes del cuerpo, dibujos, signos y créditos. `alaia-body.ts` expone `BodyPart`, `BodyGroup`, `alaiaBodyParts`, `alaiaBodyPartCount`, `getBodyPart` y `bodyPartActionLabel`.
+- `src/app/alaia/useAlaiaPlayer.ts` y `src/app/alaia/useDialogFocus.ts`: apertura, historial, scroll, foco y teclado compartidos por Animales y Mi cuerpo. Las vistas siguen siendo independientes.
 - `src/app`: rutas del App Router. Cada pantalla tiene su CSS Module al lado.
 - `src/components`: piezas compartidas (`BrandMark`, `BackButton`, `Marker`, `PageDoodles`, `CrayonDoodles`).
 - `src/theme.ts` y `src/styles/design-tokens.css`: tema Mantine y tokens CSS. No dupliques valores fuera de ahí.
-- `scripts/build-alaia-media.mjs`: genera vídeos, pósters, audios, signos y `CREDITS.md` a partir del JSON.
+- `scripts/build-alaia-media.mjs`: genera vídeos, pósters, audios, signos y `CREDITS.md` de Animales a partir del JSON.
+- `scripts/build-alaia-body-media.mjs`: descarga, normaliza y verifica los dibujos y signos de Mi cuerpo, y genera su `CREDITS.md`.
 
 ### Medios de animales
 
@@ -84,6 +89,18 @@ No edites a mano `public/alaia/animales/**` ni `CREDITS.md`: se regeneran. El fl
 ```bash
 node .agents/skills/alaia-animals/scripts/verify-media.mjs
 ```
+
+### Medios de Mi cuerpo
+
+No edites a mano `public/alaia/cuerpo/**` ni su `CREDITS.md`: se regeneran. Los 14 dibujos (PNG) y las 14 fotografías de signo (JPG) se normalizan a 720×720 con relleno blanco, sin recortar, y el script falla si un dibujo supera 300 KB o un signo 500 KB.
+
+```bash
+FFMPEG=/ruta/a/ffmpeg node scripts/build-alaia-body-media.mjs
+FFMPEG=/ruta/a/ffmpeg node scripts/build-alaia-body-media.mjs --force
+FFMPEG=/ruta/a/ffmpeg node scripts/build-alaia-body-media.mjs --only=nariz,dientes
+```
+
+Los tests de `src/lib/alaia-body.test.ts` verifican que los 28 assets existen, tienen el formato correcto y respetan su tamaño.
 
 ---
 

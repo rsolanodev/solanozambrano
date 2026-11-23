@@ -4,27 +4,56 @@ import { render } from "@/lib/test-utils";
 import AlaiaLauncherPage from "@/app/alaia/page";
 
 describe("AlaiaLauncherPage", () => {
-  it("renders the Alaia world launcher", () => {
+  it("renders the Alaia world launcher with both apps", () => {
     render(<AlaiaLauncherPage />);
 
     expect(
       screen.getByRole("heading", { name: "Mundo de Alaia" })
-    ).toBeDefined();
-    expect(screen.getByText("22 animales")).toBeDefined();
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText("Animales, cuerpo y signos para tocar, mirar y aprender.")
+    ).toBeInTheDocument();
+    expect(
+      screen.getAllByRole("link", { name: /entrar en/i })
+    ).toHaveLength(2);
   });
 
-  it("links Animales to its app route", () => {
+  it("links Animales and Mi cuerpo to their app routes", () => {
     render(<AlaiaLauncherPage />);
 
-    const link = screen.getByRole("link", { name: /entrar en animales/i });
-    expect(link.getAttribute("href")).toBe("/alaia/animales");
-    expect(screen.getAllByRole("link", { name: /entrar en/i })).toHaveLength(1);
+    const animales = screen.getByRole("link", { name: "Entrar en Animales" });
+    expect(animales.getAttribute("href")).toBe("/alaia/animales");
+
+    const cuerpo = screen.getByRole("link", { name: "Entrar en Mi cuerpo" });
+    expect(cuerpo.getAttribute("href")).toBe("/alaia/cuerpo");
   });
 
-  it("links back to profile selection", () => {
+  it("shows the description and chips of each app", () => {
+    render(<AlaiaLauncherPage />);
+
+    expect(screen.getByText("22 animales")).toBeInTheDocument();
+    expect(screen.getByText("Sonidos reales")).toBeInTheDocument();
+    expect(screen.getByText("14 partes")).toBeInTheDocument();
+    expect(screen.getByText("Dibujos")).toBeInTheDocument();
+    expect(screen.getAllByText("Signos LSE")).toHaveLength(2);
+
+    expect(
+      screen.getByText(/toca un animal para verlo en movimiento/i)
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/descubre las partes del cuerpo/i)
+    ).toBeInTheDocument();
+  });
+
+  it("links back to profile selection without placeholders", () => {
     render(<AlaiaLauncherPage />);
 
     const link = screen.getByRole("link", { name: "Volver a perfiles" });
     expect(link.getAttribute("href")).toBe("/");
+
+    expect(screen.queryByText(/muy pronto/i)).not.toBeInTheDocument();
+    for (const anchor of screen.getAllByRole("link")) {
+      expect(anchor.getAttribute("href")).not.toMatch(/^https?:\/\//);
+    }
   });
 });

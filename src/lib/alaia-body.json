@@ -1,0 +1,296 @@
+[
+  {
+    "id": "cuerpo",
+    "name": "Cuerpo",
+    "article": "el",
+    "group": "tronco",
+    "drawing": "/alaia/cuerpo/dibujos/cuerpo.png",
+    "drawingAlt": "Dibujo del signo de «cuerpo» en Lengua de Signos Española",
+    "prompt": "Ahora, señala tu cuerpo",
+    "sign": {
+      "image": "/alaia/cuerpo/signos/cuerpo.jpg",
+      "alt": "Fotografía de una persona signando «cuerpo» en Lengua de Signos Española",
+      "source": {
+        "provider": "Fundación CNSE",
+        "page": "https://www.fundacioncnse.org/educa/bancolse/cuerpo-cuerpo.php",
+        "author": "Fundación CNSE",
+        "license": "CC BY-NC-SA 3.0",
+        "downloadUrl": "https://www.fundacioncnse.org/educa/bancolse/cuerpo/cuerpo/descargas/cuerpo.png",
+        "drawingUrl": "https://www.fundacioncnse.org/educa/bancolse/cuerpo/cuerpo/descargas/cuerpo-signo-dibujo.png"
+      }
+    }
+  },
+  {
+    "id": "cabeza",
+    "name": "Cabeza",
+    "article": "la",
+    "group": "cabeza",
+    "drawing": "/alaia/cuerpo/dibujos/cabeza.png",
+    "drawingAlt": "Dibujo del signo de «cabeza» en Lengua de Signos Española",
+    "prompt": "Ahora, toca tu cabeza",
+    "sign": {
+      "image": "/alaia/cuerpo/signos/cabeza.jpg",
+      "alt": "Fotografía de una persona signando «cabeza» en Lengua de Signos Española",
+      "source": {
+        "provider": "Fundación CNSE",
+        "page": "https://www.fundacioncnse.org/educa/bancolse/cuerpo-cabeza.php",
+        "author": "Fundación CNSE",
+        "license": "CC BY-NC-SA 3.0",
+        "downloadUrl": "https://www.fundacioncnse.org/educa/bancolse/cuerpo/cuerpo/descargas/cabeza.png",
+        "drawingUrl": "https://www.fundacioncnse.org/educa/bancolse/cuerpo/cuerpo/descargas/cabeza-signo-dibujo.png"
+      }
+    }
+  },
+  {
+    "id": "pelo",
+    "name": "Pelo",
+    "article": "el",
+    "group": "cabeza",
+    "drawing": "/alaia/cuerpo/dibujos/pelo.png",
+    "drawingAlt": "Dibujo del signo de «pelo» en Lengua de Signos Española",
+    "prompt": "Ahora, toca tu pelo",
+    "sign": {
+      "image": "/alaia/cuerpo/signos/pelo.jpg",
+      "alt": "Fotografía de una persona signando «pelo» en Lengua de Signos Española",
+      "source": {
+        "provider": "Fundación CNSE",
+        "page": "https://www.fundacioncnse.org/educa/bancolse/cuerpo-pelo.php",
+        "author": "Fundación CNSE",
+        "license": "CC BY-NC-SA 3.0",
+        "downloadUrl": "https://www.fundacioncnse.org/educa/bancolse/cuerpo/cuerpo/descargas/pelo.png",
+        "drawingUrl": "https://www.fundacioncnse.org/educa/bancolse/cuerpo/cuerpo/descargas/pelo-signo-dibujo.png"
+      }
+    }
+  },
+  {
+    "id": "ojo",
+    "name": "Ojo",
+    "article": "el",
+    "group": "cabeza",
+    "drawing": "/alaia/cuerpo/dibujos/ojo.png",
+    "drawingAlt": "Dibujo del signo de «ojo» en Lengua de Signos Española",
+    "prompt": "Ahora, señala tu ojo",
+    "sign": {
+      "image": "/alaia/cuerpo/signos/ojo.jpg",
+      "alt": "Fotografía de una persona signando «ojo» en Lengua de Signos Española",
+      "source": {
+        "provider": "Fundación CNSE",
+        "page": "https://www.fundacioncnse.org/educa/bancolse/cuerpo-ojo.php",
+        "author": "Fundación CNSE",
+        "license": "CC BY-NC-SA 3.0",
+        "downloadUrl": "https://www.fundacioncnse.org/educa/bancolse/cuerpo/cuerpo/descargas/ojo.png",
+        "drawingUrl": "https://www.fundacioncnse.org/educa/bancolse/cuerpo/cuerpo/descargas/ojo-signo-dibujo.png"
+      }
+    }
+  },
+  {
+    "id": "oreja",
+    "name": "Oreja",
+    "article": "la",
+    "group": "cabeza",
+    "drawing": "/alaia/cuerpo/dibujos/oreja.png",
+    "drawingAlt": "Dibujo del signo de «oreja» en Lengua de Signos Española",
+    "prompt": "Ahora, toca tu oreja",
+    "sign": {
+      "image": "/alaia/cuerpo/signos/oreja.jpg",
+      "alt": "Fotografía de una persona signando «oreja» en Lengua de Signos Española",
+      "source": {
+        "provider": "Fundación CNSE",
+        "page": "https://www.fundacioncnse.org/educa/bancolse/cuerpo-oreja.php",
+        "author": "Fundación CNSE",
+        "license": "CC BY-NC-SA 3.0",
+        "downloadUrl": "https://www.fundacioncnse.org/educa/bancolse/cuerpo/cuerpo/descargas/oreja.png",
+        "drawingUrl": "https://www.fundacioncnse.org/educa/bancolse/cuerpo/cuerpo/descargas/oreja-signo-dibujo.png"
+      }
+    }
+  },
+  {
+    "id": "nariz",
+    "name": "Nariz",
+    "article": "la",
+    "group": "cabeza",
+    "drawing": "/alaia/cuerpo/dibujos/nariz.png",
+    "drawingAlt": "Dibujo del signo de «nariz» en Lengua de Signos Española",
+    "prompt": "Ahora, señala tu nariz",
+    "sign": {
+      "image": "/alaia/cuerpo/signos/nariz.jpg",
+      "alt": "Fotografía de una persona signando «nariz» en Lengua de Signos Española",
+      "source": {
+        "provider": "Fundación CNSE",
+        "page": "https://www.fundacioncnse.org/educa/bancolse/cuerpo-nariz.php",
+        "author": "Fundación CNSE",
+        "license": "CC BY-NC-SA 3.0",
+        "downloadUrl": "https://www.fundacioncnse.org/educa/bancolse/cuerpo/cuerpo/descargas/nariz.png",
+        "drawingUrl": "https://www.fundacioncnse.org/educa/bancolse/cuerpo/cuerpo/descargas/nariz-signo-dibujo.png"
+      }
+    }
+  },
+  {
+    "id": "boca",
+    "name": "Boca",
+    "article": "la",
+    "group": "cabeza",
+    "drawing": "/alaia/cuerpo/dibujos/boca.png",
+    "drawingAlt": "Dibujo del signo de «boca» en Lengua de Signos Española",
+    "prompt": "Ahora, señala tu boca",
+    "sign": {
+      "image": "/alaia/cuerpo/signos/boca.jpg",
+      "alt": "Fotografía de una persona signando «boca» en Lengua de Signos Española",
+      "source": {
+        "provider": "Fundación CNSE",
+        "page": "https://www.fundacioncnse.org/educa/bancolse/cuerpo-boca.php",
+        "author": "Fundación CNSE",
+        "license": "CC BY-NC-SA 3.0",
+        "downloadUrl": "https://www.fundacioncnse.org/educa/bancolse/cuerpo/cuerpo/descargas/boca.png",
+        "drawingUrl": "https://www.fundacioncnse.org/educa/bancolse/cuerpo/cuerpo/descargas/boca-signo-dibujo.png"
+      }
+    }
+  },
+  {
+    "id": "dientes",
+    "name": "Dientes",
+    "article": "los",
+    "group": "cabeza",
+    "drawing": "/alaia/cuerpo/dibujos/dientes.png",
+    "drawingAlt": "Dibujo del signo de «dientes» en Lengua de Signos Española",
+    "prompt": "Ahora, señala tus dientes",
+    "sign": {
+      "image": "/alaia/cuerpo/signos/dientes.jpg",
+      "alt": "Fotografía de una persona signando «dientes» en Lengua de Signos Española",
+      "source": {
+        "provider": "Fundación CNSE",
+        "page": "https://www.fundacioncnse.org/educa/bancolse/cuerpo-dientes.php",
+        "author": "Fundación CNSE",
+        "license": "CC BY-NC-SA 3.0",
+        "downloadUrl": "https://www.fundacioncnse.org/educa/bancolse/cuerpo/cuerpo/descargas/diente.png",
+        "drawingUrl": "https://www.fundacioncnse.org/educa/bancolse/cuerpo/cuerpo/descargas/diente-dibujo.png"
+      }
+    }
+  },
+  {
+    "id": "lengua",
+    "name": "Lengua",
+    "article": "la",
+    "group": "cabeza",
+    "drawing": "/alaia/cuerpo/dibujos/lengua.png",
+    "drawingAlt": "Dibujo del signo de «lengua» en Lengua de Signos Española",
+    "prompt": "Ahora, saca la lengua",
+    "sign": {
+      "image": "/alaia/cuerpo/signos/lengua.jpg",
+      "alt": "Fotografía de una persona signando «lengua» en Lengua de Signos Española",
+      "source": {
+        "provider": "Fundación CNSE",
+        "page": "https://www.fundacioncnse.org/educa/bancolse/cuerpo-lengua.php",
+        "author": "Fundación CNSE",
+        "license": "CC BY-NC-SA 3.0",
+        "downloadUrl": "https://www.fundacioncnse.org/educa/bancolse/cuerpo/cuerpo/descargas/lengua.png",
+        "drawingUrl": "https://www.fundacioncnse.org/educa/bancolse/cuerpo/cuerpo/descargas/lengua-signo-dibujo.png"
+      }
+    }
+  },
+  {
+    "id": "brazo",
+    "name": "Brazo",
+    "article": "el",
+    "group": "brazos",
+    "drawing": "/alaia/cuerpo/dibujos/brazo.png",
+    "drawingAlt": "Dibujo del signo de «brazo» en Lengua de Signos Española",
+    "prompt": "Ahora, toca tu brazo",
+    "sign": {
+      "image": "/alaia/cuerpo/signos/brazo.jpg",
+      "alt": "Fotografía de una persona signando «brazo» en Lengua de Signos Española",
+      "source": {
+        "provider": "Fundación CNSE",
+        "page": "https://www.fundacioncnse.org/educa/bancolse/cuerpo-brazo.php",
+        "author": "Fundación CNSE",
+        "license": "CC BY-NC-SA 3.0",
+        "downloadUrl": "https://www.fundacioncnse.org/educa/bancolse/cuerpo/cuerpo/descargas/brazo.png",
+        "drawingUrl": "https://www.fundacioncnse.org/educa/bancolse/cuerpo/cuerpo/descargas/brazo-signo-dibujo.png"
+      }
+    }
+  },
+  {
+    "id": "mano",
+    "name": "Mano",
+    "article": "la",
+    "group": "brazos",
+    "drawing": "/alaia/cuerpo/dibujos/mano.png",
+    "drawingAlt": "Dibujo del signo de «mano» en Lengua de Signos Española",
+    "prompt": "Ahora, enseña tu mano",
+    "sign": {
+      "image": "/alaia/cuerpo/signos/mano.jpg",
+      "alt": "Fotografía de una persona signando «mano» en Lengua de Signos Española",
+      "source": {
+        "provider": "Fundación CNSE",
+        "page": "https://www.fundacioncnse.org/educa/bancolse/cuerpo-mano.php",
+        "author": "Fundación CNSE",
+        "license": "CC BY-NC-SA 3.0",
+        "downloadUrl": "https://www.fundacioncnse.org/educa/bancolse/cuerpo/cuerpo/descargas/mano.png",
+        "drawingUrl": "https://www.fundacioncnse.org/educa/bancolse/cuerpo/cuerpo/descargas/mano-signo-dibujo.png"
+      }
+    }
+  },
+  {
+    "id": "dedo",
+    "name": "Dedo",
+    "article": "el",
+    "group": "brazos",
+    "drawing": "/alaia/cuerpo/dibujos/dedo.png",
+    "drawingAlt": "Dibujo del signo de «dedo» en Lengua de Signos Española",
+    "prompt": "Ahora, señala tu dedo",
+    "sign": {
+      "image": "/alaia/cuerpo/signos/dedo.jpg",
+      "alt": "Fotografía de una persona signando «dedo» en Lengua de Signos Española",
+      "source": {
+        "provider": "Fundación CNSE",
+        "page": "https://www.fundacioncnse.org/educa/bancolse/cuerpo-dedo.php",
+        "author": "Fundación CNSE",
+        "license": "CC BY-NC-SA 3.0",
+        "downloadUrl": "https://www.fundacioncnse.org/educa/bancolse/cuerpo/cuerpo/descargas/dedo.png",
+        "drawingUrl": "https://www.fundacioncnse.org/educa/bancolse/cuerpo/cuerpo/descargas/dedo-signo-dibujo.png"
+      }
+    }
+  },
+  {
+    "id": "pierna",
+    "name": "Pierna",
+    "article": "la",
+    "group": "piernas",
+    "drawing": "/alaia/cuerpo/dibujos/pierna.png",
+    "drawingAlt": "Dibujo del signo de «pierna» en Lengua de Signos Española",
+    "prompt": "Ahora, toca tu pierna",
+    "sign": {
+      "image": "/alaia/cuerpo/signos/pierna.jpg",
+      "alt": "Fotografía de una persona signando «pierna» en Lengua de Signos Española",
+      "source": {
+        "provider": "Fundación CNSE",
+        "page": "https://www.fundacioncnse.org/educa/bancolse/cuerpo-pierna.php",
+        "author": "Fundación CNSE",
+        "license": "CC BY-NC-SA 3.0",
+        "downloadUrl": "https://www.fundacioncnse.org/educa/bancolse/cuerpo/cuerpo/descargas/pierna.png",
+        "drawingUrl": "https://www.fundacioncnse.org/educa/bancolse/cuerpo/cuerpo/descargas/pierna-signo-dibujo.png"
+      }
+    }
+  },
+  {
+    "id": "pie",
+    "name": "Pie",
+    "article": "el",
+    "group": "piernas",
+    "drawing": "/alaia/cuerpo/dibujos/pie.png",
+    "drawingAlt": "Dibujo del signo de «pie» en Lengua de Signos Española",
+    "prompt": "Ahora, toca tu pie",
+    "sign": {
+      "image": "/alaia/cuerpo/signos/pie.jpg",
+      "alt": "Fotografía de una persona signando «pie» en Lengua de Signos Española",
+      "source": {
+        "provider": "Fundación CNSE",
+        "page": "https://www.fundacioncnse.org/educa/bancolse/cuerpo-pie.php",
+        "author": "Fundación CNSE",
+        "license": "CC BY-NC-SA 3.0",
+        "downloadUrl": "https://www.fundacioncnse.org/educa/bancolse/cuerpo/cuerpo/descargas/pie.png",
+        "drawingUrl": "https://www.fundacioncnse.org/educa/bancolse/cuerpo/cuerpo/descargas/pie-signo-dibujo.png"
+      }
+    }
+  }
+]

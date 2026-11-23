@@ -7,7 +7,7 @@ import {
 } from "./CrayonDoodles";
 import classes from "./PageDoodles.module.css";
 
-type DoodleVariant = "home" | "app" | "animals" | "credits";
+type DoodleVariant = "home" | "app" | "animals" | "credits" | "body";
 
 export function PageDoodles({ variant = "home" }: { variant?: DoodleVariant }) {
   return (

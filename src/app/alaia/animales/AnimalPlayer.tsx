@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import {
   ActionIcon,
   Box,
@@ -21,6 +21,7 @@ import {
 import { LoopDoodle, SunDoodle } from "@/components/CrayonDoodles";
 import { Marker } from "@/components/Marker";
 import type { AudioState } from "./types";
+import { useDialogFocus } from "../useDialogFocus";
 import { usePrefersReducedMotion } from "./usePrefersReducedMotion";
 import classes from "./AnimalPlayer.module.css";
 
@@ -132,70 +133,18 @@ export default function AnimalPlayer({
   onNext,
   onClose,
 }: AnimalPlayerProps) {
-  const dialogRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const reducedMotion = usePrefersReducedMotion();
   const [signAnimalId, setSignAnimalId] = useState<string | null>(null);
   const showSign = signAnimalId === animal.id;
 
-  useEffect(() => {
-    closeButtonRef.current?.focus();
-  }, []);
-
-  useEffect(() => {
-    const dialog = dialogRef.current;
-    if (!dialog) return;
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        event.preventDefault();
-        onClose();
-        return;
-      }
-
-      if (event.key === "ArrowLeft") {
-        event.preventDefault();
-        onPrevious();
-        return;
-      }
-
-      if (event.key === "ArrowRight") {
-        event.preventDefault();
-        onNext();
-        return;
-      }
-
-      if (
-        event.key === " " &&
-        !(event.target instanceof HTMLButtonElement) &&
-        !(event.target instanceof HTMLAnchorElement)
-      ) {
-        event.preventDefault();
-        onReplay();
-        return;
-      }
-
-      if (event.key !== "Tab") return;
-
-      const focusable = dialog.querySelectorAll<HTMLElement>(
-        'button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])'
-      );
-      if (focusable.length === 0) return;
-
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-      if (event.shiftKey && document.activeElement === first) {
-        event.preventDefault();
-        last.focus();
-      } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault();
-        first.focus();
-      }
-    };
-
-    dialog.addEventListener("keydown", handleKeyDown);
-    return () => dialog.removeEventListener("keydown", handleKeyDown);
-  }, [onClose, onNext, onPrevious, onReplay]);
+  const { dialogRef } = useDialogFocus({
+    onClose,
+    onPrevious,
+    onNext,
+    onSpace: onReplay,
+    initialFocusRef: closeButtonRef,
+  });
 
   return (
     <Box

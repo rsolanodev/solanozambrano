@@ -1,0 +1,260 @@
+.dialog {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  overflow-y: auto;
+  padding: calc(20px + env(safe-area-inset-top)) 18px
+    calc(24px + env(safe-area-inset-bottom));
+  background-color: var(--color-canvas);
+  background-image:
+    radial-gradient(
+      circle at 12% 8%,
+      color-mix(in srgb, var(--color-sky-soft) 60%, transparent),
+      transparent 26%
+    ),
+    radial-gradient(
+      circle at 88% 92%,
+      color-mix(in srgb, var(--color-grass) 24%, transparent),
+      transparent 30%
+    );
+  color: var(--color-ink);
+}
+
+.doodleTop {
+  position: absolute;
+  top: 86px;
+  left: max(12px, calc(50% - 560px));
+  width: 68px;
+  height: 68px;
+  color: var(--color-sun);
+  opacity: 0.55;
+  pointer-events: none;
+  transform: rotate(-8deg);
+}
+
+.doodleBottom {
+  position: absolute;
+  right: max(10px, calc(50% - 540px));
+  bottom: 70px;
+  width: 86px;
+  height: auto;
+  color: var(--color-grass);
+  opacity: 0.35;
+  pointer-events: none;
+  transform: rotate(6deg);
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  min-height: 100%;
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  flex-direction: column;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.close.close {
+  width: 48px;
+  height: 48px;
+  border: 2px solid var(--color-line);
+  background-color: var(--color-paper);
+  box-shadow: var(--shadow-action);
+  color: var(--color-ink);
+}
+
+.close.close:hover {
+  border-color: var(--color-ink);
+  background-color: var(--color-sun-soft);
+  color: var(--color-ink);
+}
+
+.counter {
+  display: inline-flex;
+  min-height: 34px;
+  align-items: center;
+  border: 2px solid color-mix(in srgb, var(--color-sun) 55%, var(--color-line));
+  border-radius: var(--radius-full);
+  background-color: var(--color-sun-soft);
+  padding: 4px 14px;
+  color: var(--color-ink);
+  font-family: var(--font-text);
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-lg);
+  padding: 18px 0;
+}
+
+.media {
+  position: relative;
+  width: min(52vh, 360px);
+  max-width: 88vw;
+  padding: 9px;
+  border: 2px solid var(--color-line);
+  border-radius: var(--radius-media);
+  background-color: var(--color-paper);
+  box-shadow: var(--shadow-media);
+}
+
+.mediaInner {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1 / 1;
+  border-radius: 30px;
+  background-color: #ffffff;
+}
+
+.drawingImage,
+.signImage {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  background-color: #ffffff;
+}
+
+.details {
+  display: flex;
+  width: 100%;
+  max-width: 28rem;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-sm);
+  text-align: center;
+}
+
+.display.display {
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 6vw, 4rem);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+}
+
+.prompt {
+  max-width: 360px;
+  color: var(--color-ink-soft);
+  font-size: clamp(1rem, 1.8vw, 1.15rem);
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.signToggle.signToggle {
+  min-height: 44px;
+  border: 2px solid color-mix(in srgb, var(--color-sky) 28%, var(--color-line));
+  background-color: var(--color-sky-soft);
+  color: var(--color-ink);
+  box-shadow: var(--shadow-action);
+}
+
+.signToggle.signToggle:hover {
+  border-color: var(--color-sky);
+  background-color: color-mix(
+    in srgb,
+    var(--color-sky-soft) 70%,
+    var(--color-sky)
+  );
+  color: var(--color-ink);
+}
+
+.nav {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-md);
+  margin-top: 2px;
+}
+
+.arrow.arrow {
+  width: 56px;
+  height: 56px;
+  flex: 0 0 auto;
+  border: 2px solid var(--color-line);
+  background-color: var(--color-paper);
+  box-shadow: var(--shadow-action);
+  color: var(--color-ink);
+}
+
+.arrow.arrow:hover {
+  border-color: var(--color-ink);
+  background-color: var(--color-sun-soft);
+  color: var(--color-ink);
+}
+
+@media (min-width: 640px) {
+  .dialog {
+    padding-left: var(--spacing-lg);
+    padding-right: var(--spacing-lg);
+  }
+}
+
+@media (max-width: 480px) {
+  .dialog {
+    padding: 16px 12px calc(18px + env(safe-area-inset-bottom));
+  }
+
+  .doodleTop,
+  .doodleBottom {
+    display: none;
+  }
+
+  .body {
+    gap: 14px;
+    padding: 12px 0;
+  }
+
+  .media {
+    width: min(52vh, 340px);
+    padding: 7px;
+    border-radius: 32px;
+  }
+
+  .mediaInner {
+    border-radius: 24px;
+  }
+
+  .details {
+    gap: 10px;
+  }
+
+  .display.display {
+    font-size: clamp(2.4rem, 11vw, 3.2rem);
+  }
+
+  .signToggle.signToggle {
+    min-height: 44px;
+  }
+
+  .nav {
+    gap: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .close.close,
+  .arrow.arrow,
+  .signToggle.signToggle {
+    transition: none;
+  }
+}

@@ -64,6 +64,7 @@
 /* App pages keep fewer, calmer doodles behind the content. */
 .app .squiggle,
 .animals .squiggle,
+.body .squiggle,
 .credits .squiggle {
   top: 120px;
   left: max(-18px, calc(50% - 600px));
@@ -73,6 +74,7 @@
 
 .app .sun,
 .animals .sun,
+.body .sun,
 .credits .sun {
   top: 96px;
   right: max(-4px, calc(50% - 590px));
@@ -83,6 +85,7 @@
 
 .app .sparkle,
 .animals .sparkle,
+.body .sparkle,
 .credits .sparkle {
   bottom: 72px;
   left: max(10px, calc(50% - 580px));
@@ -94,6 +97,8 @@
 .app .loop,
 .app .zigzag,
 .animals .loop,
+.body .loop,
+.body .zigzag,
 .credits .loop,
 .credits .zigzag {
   display: none;
@@ -122,6 +127,8 @@
   .app .sun,
   .animals .squiggle,
   .animals .sun,
+  .body .squiggle,
+  .body .sun,
   .credits .squiggle,
   .credits .sun {
     display: none;

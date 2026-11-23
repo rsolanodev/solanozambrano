@@ -19,19 +19,13 @@ import AnimalCard from "./AnimalCard";
 import AnimalPlayer from "./AnimalPlayer";
 import type { AudioState } from "./types";
 import { ChevronRightIcon } from "../icons";
+import { useAlaiaPlayer } from "../useAlaiaPlayer";
 import classes from "./animals.module.css";
 
 export default function AnimalsPage() {
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
   const [audioState, setAudioState] = useState<AudioState>("idle");
   const audioRef = useRef<HTMLAudioElement>(null);
-  const lastTriggerRef = useRef<HTMLButtonElement | null>(null);
-  const openIndexRef = useRef<number | null>(null);
   const playRequestRef = useRef(0);
-
-  useEffect(() => {
-    openIndexRef.current = openIndex;
-  }, [openIndex]);
 
   const startAudio = useCallback((index: number) => {
     const animal = alaiaAnimals[index];
@@ -62,52 +56,7 @@ export default function AnimalsPage() {
     });
   }, []);
 
-  const openAnimal = useCallback(
-    (index: number, trigger: HTMLButtonElement) => {
-      const animal = alaiaAnimals[index];
-      if (!animal) return;
-
-      lastTriggerRef.current = trigger;
-      setOpenIndex(index);
-      startAudio(index);
-
-      if (typeof window === "undefined") return;
-      const state = { alaiaPlayer: true, animal: animal.id };
-      const hash = `#${animal.id}`;
-      if (window.history.state?.alaiaPlayer) {
-        window.history.replaceState(state, "", hash);
-      } else {
-        window.history.pushState(state, "", hash);
-      }
-    },
-    [startAudio]
-  );
-
-  const changeAnimal = useCallback(
-    (delta: number) => {
-      if (openIndex === null) return;
-      const nextIndex =
-        (openIndex + delta + alaiaAnimals.length) % alaiaAnimals.length;
-      const animal = alaiaAnimals[nextIndex];
-      setOpenIndex(nextIndex);
-      startAudio(nextIndex);
-
-      if (typeof window !== "undefined" && animal) {
-        window.history.replaceState(
-          { alaiaPlayer: true, animal: animal.id },
-          "",
-          `#${animal.id}`
-        );
-      }
-    },
-    [openIndex, startAudio]
-  );
-
-  const replay = useCallback(() => {
-    if (openIndex !== null) startAudio(openIndex);
-  }, [openIndex, startAudio]);
-
-  const closePlayer = useCallback((options?: { skipHistory?: boolean }) => {
+  const stopAudio = useCallback(() => {
     const audio = audioRef.current;
     if (audio) {
       audio.pause();
@@ -118,47 +67,24 @@ export default function AnimalsPage() {
       }
     }
 
-    setOpenIndex(null);
     setAudioState("idle");
-
-    if (!options?.skipHistory && typeof window !== "undefined") {
-      if (window.history.state?.alaiaPlayer) {
-        window.history.back();
-      } else {
-        window.history.replaceState(
-          null,
-          "",
-          window.location.pathname + window.location.search
-        );
-      }
-    }
   }, []);
 
-  useEffect(() => {
-    if (openIndex === null && lastTriggerRef.current) {
-      lastTriggerRef.current.focus();
-    }
-  }, [openIndex]);
+  const {
+    openIndex,
+    currentItem: currentAnimal,
+    openPlayer,
+    closePlayer,
+    move,
+  } = useAlaiaPlayer(alaiaAnimals, {
+    onOpen: startAudio,
+    onChange: startAudio,
+    onClose: stopAudio,
+  });
 
-  useEffect(() => {
-    if (openIndex === null) return;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.body.style.overflow = previousOverflow;
-    };
-  }, [openIndex]);
-
-  useEffect(() => {
-    const handlePopState = () => {
-      if (openIndexRef.current !== null) {
-        closePlayer({ skipHistory: true });
-      }
-    };
-
-    window.addEventListener("popstate", handlePopState);
-    return () => window.removeEventListener("popstate", handlePopState);
-  }, [closePlayer]);
+  const replay = useCallback(() => {
+    if (openIndex !== null) startAudio(openIndex);
+  }, [openIndex, startAudio]);
 
   useEffect(() => {
     const audio = audioRef.current;
@@ -167,16 +93,11 @@ export default function AnimalsPage() {
     };
   }, []);
 
-  const currentAnimal = openIndex === null ? null : alaiaAnimals[openIndex];
-
   return (
     <Box component="main" className={classes.main}>
       <PageDoodles variant="animals" />
 
-      <Box
-        inert={openIndex !== null}
-        className={classes.content}
-      >
+      <Box inert={openIndex !== null} className={classes.content}>
         <Container size={1180} className={classes.inner}>
           <Box component="header" className={classes.topbar}>
             <BackButton href="/alaia" label="Volver a Mundo de Alaia">
@@ -210,7 +131,7 @@ export default function AnimalsPage() {
                 animal={animal}
                 index={index}
                 priority={index < 4}
-                onSelect={(trigger) => openAnimal(index, trigger)}
+                onSelect={(trigger) => openPlayer(index, trigger)}
               />
             ))}
           </SimpleGrid>
@@ -248,8 +169,8 @@ export default function AnimalsPage() {
           total={alaiaAnimals.length}
           audioState={audioState}
           onReplay={replay}
-          onPrevious={() => changeAnimal(-1)}
-          onNext={() => changeAnimal(1)}
+          onPrevious={() => move(-1)}
+          onNext={() => move(1)}
           onClose={() => closePlayer()}
         />
       ) : null}

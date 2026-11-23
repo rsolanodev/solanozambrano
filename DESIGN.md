@@ -199,9 +199,11 @@ Dos familias, disponibles vía `next/font`:
 
 ### App tile (Alaia)
 
-- Tarjeta grande con grid de 2 columnas desde 800 px.
-- Escenario coral-soft con logo flotante, sol y estrella.
-- Título en Averia 40-58 px, descripción Nunito, chips y CTA.
+- Cuadrícula de tarjetas grandes: una columna en móvil y dos desde 800 px.
+- Escenario coral-soft compacto con logo flotante, sol y estrella por app.
+- Título en Averia 32-46 px, descripción Nunito, chips y CTA.
+- Cada app resuelve logo, descripción y chips desde `alaia-apps.ts`; no cablees
+  contenido de una app concreta en el launcher.
 - Toda la tarjeta es el enlace; el CTA es visual, no un botón anidado.
 
 ### Animal card
@@ -312,10 +314,13 @@ Dos familias, disponibles vía `next/font`:
 | Ruta | Pantalla | Patrón |
 | --- | --- | --- |
 | `/` | Selector familiar | Wordmark + hero + 5 tarjetas de perfil |
-| `/alaia` | Launcher de Alaia | Back + hero + app tile grande |
+| `/alaia` | Launcher de Alaia | Back + hero + grid 1/2 de apps |
 | `/alaia/animales` | Cuadrícula de animales | Back + hero + grid 2/3/4 |
-| `/alaia/animales/creditos` | Créditos | Back + hero + grid de fuentes |
+| `/alaia/animales/creditos` | Créditos de Animales | Back + hero + grid de fuentes |
+| `/alaia/cuerpo` | Cuadrícula de Mi cuerpo | Back + hero + grid 2/3/4 |
+| `/alaia/cuerpo/creditos` | Créditos de Mi cuerpo | Back + hero + grid de fuentes |
 | Reproductor | Overlay de animal | Marco de medios + detalles + controles |
+| Detalle de parte | Overlay de Mi cuerpo | Marco dibujo/signo + indicación + flechas |
 
 ---
 
