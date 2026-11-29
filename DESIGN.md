@@ -314,6 +314,8 @@ Dos familias, disponibles vía `next/font`:
 | Ruta | Pantalla | Patrón |
 | --- | --- | --- |
 | `/` | Selector familiar | Wordmark + hero + 5 tarjetas de perfil |
+| `/ruben` | Launcher de Rubén | Back + hero + tarjeta de apps de Rubén |
+| `/ruben/cocina` | Cocina familiar | Back + hero + 5 pestañas (Hoy, Plan, Sesiones, Compra, Congelador) |
 | `/alaia` | Launcher de Alaia | Back + hero + grid 1/2 de apps |
 | `/alaia/animales` | Cuadrícula de animales | Back + hero + grid 2/3/4 |
 | `/alaia/animales/creditos` | Créditos de Animales | Back + hero + grid de fuentes |

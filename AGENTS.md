@@ -2,7 +2,7 @@
 
 Guía de referencia para trabajar en **SolanoZambrano**, la web familiar de los Solano Zambrano. Reúne un selector de perfiles y un espacio propio para cada miembro de la familia. El tono es cálido y cuidado; la interfaz es Mobile-First y visual.
 
-Estado actual: el espacio de **Alaia** está construido (`/alaia`) con dos apps: **Animales** y **Mi cuerpo**. Los demás perfiles aparecen como “Muy pronto”.
+Estado actual: el espacio de **Alaia** (`/alaia`) cuenta con **Animales** y **Mi cuerpo**, y el espacio de **Rubén** (`/ruben`) cuenta con **Cocina familiar** (`/ruben/cocina`). Los demás perfiles aparecen como “Muy pronto”.
 
 ---
 
@@ -11,7 +11,7 @@ Estado actual: el espacio de **Alaia** está construido (`/alaia`) con dos apps:
 | Perfil | Quién es | Estado |
 | --- | --- | --- |
 | **Albany** | 25 años. Madre de Alaia y Lucía. | Pendiente |
-| **Rubén** | 26 años. Padre de Alaia y Lucía. | Pendiente |
+| **Rubén** | 26 años. Padre de Alaia y Lucía. | Activo: `/ruben` |
 | **Alaia** | Hija. Es sorda y en casa todos estamos aprendiendo LSE. | Activo: `/alaia` |
 | **Lucía** | Hija de Albany y Rubén, hermana de Alaia. | Pendiente |
 | **Coco** | El perro de la familia: un cavalier king Charles spaniel. | Pendiente |
@@ -59,6 +59,8 @@ Cómo leer la tabla:
 | Ruta | Pantalla | Estado |
 | --- | --- | --- |
 | `/` | Selector familiar (5 perfiles) | Activo |
+| `/ruben` | Launcher “Espacio de Rubén” (1 app) | Activo |
+| `/ruben/cocina` | Cocina familiar (30 platos, 4 bloques, compra y congelador) | Activo |
 | `/alaia` | Launcher “Mundo de Alaia” (2 apps) | Activo |
 | `/alaia/animales` | Cuadrícula de 22 animales | Activo |
 | `/alaia/animales/creditos` | Fuentes y licencias de Animales | Activo |
@@ -72,6 +74,8 @@ El catálogo de animales tiene 22 animales: 9 de granja, 4 mascotas y 9 salvajes
 ## Arquitectura
 
 - `src/lib/profiles.ts`: fuente de verdad de los perfiles. Añade `href` solo cuando la ruta exista; sin `href`, la tarjeta se muestra deshabilitada como “Muy pronto”.
+- `src/lib/ruben-apps.ts`: apps del launcher de Rubén, con logo, descripción y chips por app.
+- `src/lib/ruben-cocina.ts` y `src/lib/ruben-cocina-storage.ts`: catálogo de los 30 platos (fuente CSV), 4 bloques de batch cooking, lista de Mercadona Online, guía de congelador y persistencia local (`localStorage` + exportar/importar JSON).
 - `src/lib/alaia-apps.ts`: apps del launcher de Alaia, con logo, descripción y chips por app.
 - `src/lib/alaia-animals.json`: fuente de verdad de animales, medios y créditos. `alaia-animals.ts` expone los tipos y helpers.
 - `src/lib/alaia-body.json`: fuente de verdad de las 14 partes del cuerpo, dibujos, signos y créditos. `alaia-body.ts` expone `BodyPart`, `BodyGroup`, `alaiaBodyParts`, `alaiaBodyPartCount`, `getBodyPart` y `bodyPartActionLabel`.
@@ -126,6 +130,6 @@ npm run build      # Build de producción
 
 ## Estado pendiente
 
-- Activar los espacios de Albany, Rubén, Lucía y Coco. Cada uno necesita su ruta, su objetivo y sus pruebas antes de añadir `href`.
+- Activar los espacios de Albany, Lucía y Coco. Cada uno necesita su ruta, su objetivo y sus pruebas antes de añadir `href`.
 - Los metadatos raíz (`src/app/layout.tsx` y `src/app/layout.test.tsx`) todavía anuncian “Calendario de Tensión” y embarazo, herencia de la versión anterior. Deben pasar a describir el hub familiar.
 - `README.md` está vacío.

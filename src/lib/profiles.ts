@@ -23,6 +23,7 @@ export const profiles: Profile[] = [
     slug: "ruben",
     name: "Rubén",
     initials: "RB",
+    href: "/ruben",
     accent: "#4A8ACA",
     accentSoft: "#E0EDF9",
     icon: "R",

@@ -28,11 +28,14 @@ describe("ProfileSelectionPage", () => {
     expect(names).toEqual(["Albany", "Rubén", "Alaia", "Lucía", "Coco"]);
   });
 
-  it("links Alaia to her scoped app", () => {
+  it("links Alaia and Rubén to their scoped apps", () => {
     render(<ProfileSelectionPage />);
 
     const alaia = screen.getByRole("link", { name: /entrar como alaia/i });
     expect(alaia.getAttribute("href")).toBe("/alaia");
+
+    const ruben = screen.getByRole("link", { name: /entrar como rubén/i });
+    expect(ruben.getAttribute("href")).toBe("/ruben");
   });
 
   it("keeps pending profiles disabled", () => {
@@ -40,7 +43,6 @@ describe("ProfileSelectionPage", () => {
 
     for (const name of [
       /albany pendiente/i,
-      /rubén pendiente/i,
       /lucía pendiente/i,
       /coco pendiente/i,
     ]) {
