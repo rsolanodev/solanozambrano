@@ -50,15 +50,15 @@ export function DishDetailModal({
         className={modalClasses.dialog}
       >
         <Box className={modalClasses.header}>
-          <Stack gap={6}>
-            <Group gap="xs">
-              <Badge color="sky" variant="light">
+          <Stack gap={6} style={{ minWidth: 0 }}>
+            <Group gap={6} wrap="wrap">
+              <Badge color="sky" variant="light" size="sm">
                 {dish.code}
               </Badge>
-              <Badge color="sun" variant="light">
+              <Badge color="sun" variant="light" size="sm">
                 {dish.origin}
               </Badge>
-              <Badge color="grass" variant="light">
+              <Badge color="grass" variant="light" size="sm">
                 Bloque {dish.blockId}
               </Badge>
             </Group>
@@ -81,8 +81,18 @@ export function DishDetailModal({
           </button>
         </Box>
 
+        <Box className={modalClasses.heroPhotoWrap}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={dish.image}
+            alt={dish.name}
+            className={modalClasses.heroPhoto}
+            loading="eager"
+          />
+        </Box>
+
         <Box className={modalClasses.stockBar}>
-          <Stack gap={2}>
+          <Stack gap={4} style={{ minWidth: 0, flex: "1 1 200px" }}>
             <Group gap={6}>
               <SnowflakeIcon size={16} />
               <Text size="sm" fw={700}>
@@ -90,7 +100,10 @@ export function DishDetailModal({
               </Text>
             </Group>
             <Text size="xs" fw={600} c="var(--color-ink-soft)">
-              Etiqueta: <span className={classes.labelCode}>{dish.freezeLabel} - {dateTag}</span>
+              Etiqueta:{" "}
+              <span className={classes.labelCode}>
+                {dish.freezeLabel} - {dateTag}
+              </span>
             </Text>
           </Stack>
 
@@ -128,7 +141,9 @@ export function DishDetailModal({
           </Box>
 
           <Box className={classes.infoBox}>
-            <span className={classes.infoLabel}>Adaptación sin sal · Postparto y Alaia</span>
+            <span className={classes.infoLabel}>
+              Adaptación sin sal · Postparto y Alaia
+            </span>
             <span className={classes.infoValue}>{dish.adaptation}</span>
           </Box>
 

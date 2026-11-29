@@ -191,7 +191,7 @@ export default function RubenCocinaPage() {
                 }`}
               >
                 {tab.icon}
-                <span>{tab.label}</span>
+                <span className={classes.tabLabel}>{tab.label}</span>
                 {tab.badge && (
                   <span className={classes.tabBadge}>{tab.badge}</span>
                 )}

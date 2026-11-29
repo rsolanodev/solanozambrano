@@ -92,54 +92,60 @@ export function PlanView({ state, onOpenDish }: PlanViewProps) {
     scope === "semana-1" ? 1 : scope === "semana-2" ? 2 : null;
 
   return (
-    <Stack gap="lg">
+    <Stack gap="md">
       <Box className={classes.panel}>
-        <Stack gap="md">
-          <Group justify="space-between" align="center" wrap="wrap" gap="sm">
-            <Stack gap={2}>
-              <Text className="text-label" c="var(--color-coral-strong)">
-                Plan quincenal sin repetir
-              </Text>
-              <Title order={2} className={classes.sectionHeading}>
-                30 platos listos para congelar
-              </Title>
-            </Stack>
+        <Stack gap="sm">
+          <Stack gap={2}>
+            <Text className="text-label" c="var(--color-coral-strong)">
+              Plan quincenal sin repetir
+            </Text>
+            <Title order={2} className={classes.sectionHeading}>
+              30 platos listos para congelar
+            </Title>
+          </Stack>
 
-            <Group gap="xs" role="group" aria-label="Elegir vista del plan">
-              {(
-                [
-                  { id: "semana-1", label: "Semana 1 (14)" },
-                  { id: "semana-2", label: "Semana 2 (14)" },
-                  { id: "comodines", label: "Comodines (2)" },
-                  { id: "todos", label: "Todos (30)" },
-                ] as const
-              ).map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  aria-pressed={scope === item.id}
-                  onClick={() => setScope(item.id)}
-                  className={`${classes.filterChip} ${
-                    scope === item.id ? classes.filterChipActive : ""
-                  }`}
-                >
-                  {item.label}
-                </button>
-              ))}
-            </Group>
-          </Group>
+          <Box
+            className={classes.chipRail}
+            role="group"
+            aria-label="Elegir vista del plan"
+          >
+            {(
+              [
+                { id: "semana-1", label: "Semana 1 (14)" },
+                { id: "semana-2", label: "Semana 2 (14)" },
+                { id: "comodines", label: "Comodines (2)" },
+                { id: "todos", label: "Todos (30)" },
+              ] as const
+            ).map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                aria-pressed={scope === item.id}
+                onClick={() => setScope(item.id)}
+                className={`${classes.filterChip} ${
+                  scope === item.id ? classes.filterChipActive : ""
+                }`}
+              >
+                {item.label}
+              </button>
+            ))}
+          </Box>
 
           <input
             type="search"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Buscar plato, ingrediente, Ninja, olla o código (ej. ID02)..."
+            placeholder="Buscar plato, ingrediente, Ninja, olla o código..."
             aria-label="Buscar en el catálogo de platos"
             className={classes.searchInput}
           />
 
-          <Stack gap="xs">
-            <Group gap="xs" wrap="wrap" role="group" aria-label="Filtrar por cocina">
+          <Stack gap={6}>
+            <Box
+              className={classes.chipRail}
+              role="group"
+              aria-label="Filtrar por cocina"
+            >
               {ORIGINS.map((origin) => (
                 <button
                   key={origin}
@@ -153,9 +159,13 @@ export function PlanView({ state, onOpenDish }: PlanViewProps) {
                   {origin === "Todas" ? "Todas las cocinas" : origin}
                 </button>
               ))}
-            </Group>
+            </Box>
 
-            <Group gap="xs" wrap="wrap" role="group" aria-label="Filtrar por bloque y stock">
+            <Box
+              className={classes.chipRail}
+              role="group"
+              aria-label="Filtrar por bloque y stock"
+            >
               <button
                 type="button"
                 aria-pressed={blockFilter === "all"}
@@ -189,21 +199,21 @@ export function PlanView({ state, onOpenDish }: PlanViewProps) {
               >
                 Solo en congelador
               </button>
-            </Group>
+            </Box>
           </Stack>
         </Stack>
       </Box>
 
-      {/* Weekly Calendar View (when viewing Semana 1 or 2 without narrowing filters) */}
+      {/* Weekly Calendar View */}
       {weekNumber !== null && !hasFilters ? (
-        <Stack gap="md">
+        <Stack gap="sm">
           {WEEK_DAYS.map((day) => (
             <Box key={day} className={classes.panel}>
               <Stack gap="sm">
                 <Title order={3} className={classes.subHeading}>
                   {day}
                 </Title>
-                <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="sm">
+                <SimpleGrid cols={{ base: 1, md: 2 }} spacing="sm">
                   {MEAL_MOMENTS.map((moment) => {
                     const dish = getEffectiveDishForSlot(
                       state,
@@ -232,53 +242,51 @@ export function PlanView({ state, onOpenDish }: PlanViewProps) {
                           isDone ? classes.slotCardDone : ""
                         }`}
                       >
-                        <Group justify="space-between" gap="xs" wrap="wrap">
-                          <Text
-                            size="xs"
-                            fw={700}
-                            tt="uppercase"
-                            c="var(--color-coral-strong)"
-                          >
-                            {moment} · {dish.code}
-                          </Text>
-                          <Group gap={4}>
-                            {isSwapped && (
-                              <Badge color="coral" variant="light" size="xs">
-                                Cambiado
-                              </Badge>
-                            )}
-                            {isDone && (
-                              <Badge color="grass" variant="light" size="xs">
-                                Hecha
-                              </Badge>
-                            )}
-                            {stock > 0 && (
-                              <Badge color="sky" variant="light" size="xs">
-                                {stock} en cong.
-                              </Badge>
-                            )}
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={dish.image}
+                          alt=""
+                          className={classes.dishThumb}
+                          loading="lazy"
+                        />
+
+                        <Box className={classes.slotBody}>
+                          <Group justify="space-between" gap={4} wrap="wrap">
+                            <Text
+                              size="xs"
+                              fw={700}
+                              tt="uppercase"
+                              c="var(--color-coral-strong)"
+                            >
+                              {moment} · {dish.code}
+                            </Text>
+                            <Group gap={4}>
+                              {isSwapped && (
+                                <Badge color="coral" variant="light" size="xs">
+                                  Cambiado
+                                </Badge>
+                              )}
+                              {isDone && (
+                                <Badge color="grass" variant="light" size="xs">
+                                  Hecha
+                                </Badge>
+                              )}
+                              {stock > 0 && (
+                                <Badge color="sky" variant="light" size="xs">
+                                  {stock} cong.
+                                </Badge>
+                              )}
+                            </Group>
                           </Group>
-                        </Group>
 
-                        <Text fw={700} size="md">
-                          {dish.name}
-                        </Text>
+                          <Text fw={700} size="sm" lh={1.25}>
+                            {dish.name}
+                          </Text>
 
-                        <Group gap={6} wrap="wrap">
-                          <Badge color="sun" variant="light" size="xs">
-                            {dish.origin}
-                          </Badge>
-                          <Badge color="sky" variant="light" size="xs">
-                            {dish.appliance}
-                          </Badge>
-                          <Badge color="grass" variant="light" size="xs">
-                            Bloque {dish.blockId}
-                          </Badge>
-                        </Group>
-
-                        <Text size="xs" fw={600} c="var(--color-ink-soft)">
-                          Acompañamiento: {dish.quickSide}
-                        </Text>
+                          <Text size="xs" fw={600} c="var(--color-ink-soft)">
+                            {dish.origin} · {dish.appliance} · B{dish.blockId}
+                          </Text>
+                        </Box>
                       </button>
                     );
                   })}
@@ -311,7 +319,7 @@ export function PlanView({ state, onOpenDish }: PlanViewProps) {
           </Stack>
         </Box>
       ) : (
-        <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="md">
+        <SimpleGrid cols={{ base: 1, md: 2 }} spacing="sm">
           {filteredList.map((dish) => {
             const stock = getFreezerPortions(state, dish.id);
             const scheduleText =
@@ -327,36 +335,39 @@ export function PlanView({ state, onOpenDish }: PlanViewProps) {
                 className={classes.slotCard}
                 style={{ backgroundColor: "var(--color-paper)" }}
               >
-                <Group justify="space-between" gap="xs" wrap="wrap">
-                  <Text size="xs" fw={700} tt="uppercase" c="var(--color-coral-strong)">
-                    {dish.code} · {scheduleText}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={dish.image}
+                  alt=""
+                  className={classes.dishThumb}
+                  loading="lazy"
+                />
+
+                <Box className={classes.slotBody}>
+                  <Group justify="space-between" gap={4} wrap="wrap">
+                    <Text
+                      size="xs"
+                      fw={700}
+                      tt="uppercase"
+                      c="var(--color-coral-strong)"
+                    >
+                      {dish.code} · {scheduleText}
+                    </Text>
+                    {stock > 0 && (
+                      <Badge color="grass" variant="light" size="xs">
+                        {stock} cong.
+                      </Badge>
+                    )}
+                  </Group>
+
+                  <Text fw={700} size="sm" lh={1.25}>
+                    {dish.name}
                   </Text>
-                  {stock > 0 && (
-                    <Badge color="grass" variant="light" size="sm">
-                      {stock} en cong.
-                    </Badge>
-                  )}
-                </Group>
 
-                <Text fw={700} size="md">
-                  {dish.name}
-                </Text>
-
-                <Group gap={6} wrap="wrap">
-                  <Badge color="sun" variant="light" size="xs">
-                    {dish.origin}
-                  </Badge>
-                  <Badge color="sky" variant="light" size="xs">
-                    {dish.appliance}
-                  </Badge>
-                  <Badge color="grass" variant="light" size="xs">
-                    Bloque {dish.blockId}
-                  </Badge>
-                </Group>
-
-                <Text size="xs" fw={600} c="var(--color-ink-soft)">
-                  {dish.defrostMethod}
-                </Text>
+                  <Text size="xs" fw={600} c="var(--color-ink-soft)">
+                    {dish.origin} · {dish.appliance} · Bloque {dish.blockId}
+                  </Text>
+                </Box>
               </button>
             );
           })}

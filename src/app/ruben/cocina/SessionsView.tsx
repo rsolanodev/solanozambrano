@@ -92,13 +92,14 @@ export function SessionsView({
   };
 
   return (
-    <Stack gap="lg">
-      {/* 4 Block overview selector */}
-      <SimpleGrid cols={{ base: 1, sm: 2, lg: 4 }} spacing="sm">
+    <Stack gap="md">
+      {/* 2x2 on mobile, 4 columns on desktop */}
+      <SimpleGrid cols={{ base: 2, lg: 4 }} spacing="xs">
         {batchBlocks.map((block) => {
           const stepIds = getBlockStepIds(block.id);
           const done = stepIds.filter((id) => state.checkedSteps[id]).length;
-          const pct = stepIds.length > 0 ? Math.round((done / stepIds.length) * 100) : 0;
+          const pct =
+            stepIds.length > 0 ? Math.round((done / stepIds.length) * 100) : 0;
           const isSelected = block.id === activeBlock.id;
 
           return (
@@ -114,8 +115,12 @@ export function SessionsView({
                 isSelected ? classes.blockCardActive : ""
               }`}
             >
-              <Group justify="space-between" gap="xs">
-                <Badge color={isSelected ? "coral" : "sky"} variant="light">
+              <Group justify="space-between" gap={4} wrap="wrap">
+                <Badge
+                  color={isSelected ? "coral" : "sky"}
+                  variant="light"
+                  size="sm"
+                >
                   Bloque {block.id}
                 </Badge>
                 <Text size="xs" fw={700} c="var(--color-ink-soft)">
@@ -123,12 +128,12 @@ export function SessionsView({
                 </Text>
               </Group>
 
-              <Text fw={700} size="md">
+              <Text fw={700} size="sm" lh={1.25}>
                 {block.shortTitle}
               </Text>
 
               <Text size="xs" fw={600} c="var(--color-ink-soft)">
-                {block.dishIds.length} platos · {done}/{stepIds.length} pasos
+                {block.dishIds.length} platos · {done}/{stepIds.length}
               </Text>
 
               <Box className={classes.progressTrack} aria-hidden="true">
@@ -151,10 +156,15 @@ export function SessionsView({
             timer.remainingSeconds === 0 ? classes.timerBarDone : ""
           }`}
         >
-          <Group gap="md" align="center">
-            <ClockIcon size={24} />
-            <Stack gap={2}>
-              <Text size="xs" fw={700} tt="uppercase" c="var(--color-ink-soft)">
+          <Group gap="sm" align="center" wrap="nowrap">
+            <ClockIcon size={22} />
+            <Stack gap={1}>
+              <Text
+                size="xs"
+                fw={700}
+                tt="uppercase"
+                c="var(--color-ink-soft)"
+              >
                 {timer.remainingSeconds === 0
                   ? "¡Tiempo cumplido!"
                   : "Temporizador activo"}
@@ -165,7 +175,7 @@ export function SessionsView({
             </Stack>
           </Group>
 
-          <Group gap="xs" align="center">
+          <Group gap="xs" align="center" wrap="wrap">
             <span className={classes.timerDigits}>
               {formatCountdown(timer.remainingSeconds)}
             </span>
@@ -216,18 +226,18 @@ export function SessionsView({
 
       {/* Selected block script */}
       <Box className={classes.panel}>
-        <Stack gap="lg">
+        <Stack gap="md">
           <Stack gap={6}>
             <Group justify="space-between" align="center" wrap="wrap" gap="xs">
-              <Group gap="xs">
-                <Badge color="sky" variant="light">
+              <Group gap={6}>
+                <Badge color="sky" variant="light" size="sm">
                   {activeBlock.duration}
                 </Badge>
-                <Badge color="grass" variant="light">
-                  {blockDishes.length} platos al congelador
+                <Badge color="grass" variant="light" size="sm">
+                  {blockDishes.length} platos
                 </Badge>
               </Group>
-              <Text size="sm" fw={700} c="var(--color-ink-soft)">
+              <Text size="xs" fw={700} c="var(--color-ink-soft)">
                 {completedInBlock} de {blockStepIds.length} pasos hechos
               </Text>
             </Group>
@@ -239,18 +249,37 @@ export function SessionsView({
               {activeBlock.synergySummary}
             </Text>
 
-            <Group gap={6} wrap="wrap" mt={4}>
+            {/* Compact visual dish photo rail */}
+            <Box
+              className={classes.sessionDishRail}
+              aria-label={`Platos del Bloque ${activeBlock.id}`}
+            >
               {blockDishes.map((dish) => (
                 <button
                   key={dish.id}
                   type="button"
                   onClick={() => onOpenDish(dish)}
-                  className={classes.filterChip}
+                  className={classes.sessionDishCard}
                 >
-                  {dish.code} · {dish.name}
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={dish.image}
+                    alt=""
+                    className={classes.sessionDishPhoto}
+                    loading="lazy"
+                  />
+                  <Text
+                    size="xs"
+                    fw={700}
+                    c="var(--color-coral-strong)"
+                    lh={1.1}
+                  >
+                    {dish.code}
+                  </Text>
+                  <span className={classes.sessionDishName}>{dish.name}</span>
                 </button>
               ))}
-            </Group>
+            </Box>
           </Stack>
 
           {/* Night before callout */}
@@ -303,8 +332,8 @@ export function SessionsView({
 
           {/* Phases */}
           {activeBlock.phases.map((phase) => (
-            <Stack key={phase.id} gap="sm">
-              <Group justify="space-between" align="baseline" wrap="wrap">
+            <Stack key={phase.id} gap="xs">
+              <Group justify="space-between" align="baseline" wrap="wrap" gap={6}>
                 <Title order={3} className={classes.subHeading}>
                   {phase.title}
                 </Title>
@@ -324,71 +353,63 @@ export function SessionsView({
                       }`}
                       style={{ cursor: "default", flexDirection: "column" }}
                     >
-                      <Group
-                        align="flex-start"
-                        justify="space-between"
-                        wrap="nowrap"
-                        gap="sm"
-                        w="100%"
+                      <button
+                        type="button"
+                        role="checkbox"
+                        aria-checked={checked}
+                        onClick={() => onToggleStep(step.id)}
+                        style={{
+                          display: "flex",
+                          alignItems: "flex-start",
+                          gap: 12,
+                          width: "100%",
+                          background: "transparent",
+                          border: 0,
+                          padding: 0,
+                          textAlign: "left",
+                          color: "inherit",
+                          cursor: "pointer",
+                        }}
                       >
-                        <button
-                          type="button"
-                          role="checkbox"
-                          aria-checked={checked}
-                          onClick={() => onToggleStep(step.id)}
-                          style={{
-                            display: "flex",
-                            alignItems: "flex-start",
-                            gap: 12,
-                            flex: 1,
-                            background: "transparent",
-                            border: 0,
-                            padding: 0,
-                            textAlign: "left",
-                            color: "inherit",
-                            cursor: "pointer",
-                          }}
+                        <span
+                          className={`${classes.checkBox} ${
+                            checked ? classes.checkBoxChecked : ""
+                          }`}
+                          aria-hidden="true"
                         >
-                          <span
-                            className={`${classes.checkBox} ${
-                              checked ? classes.checkBoxChecked : ""
-                            }`}
-                            aria-hidden="true"
-                          >
-                            {checked && <CheckIcon size={16} />}
-                          </span>
-                          <Stack gap={4} style={{ flex: 1 }}>
-                            <Group gap={6} wrap="wrap">
-                              <Text
-                                fw={700}
-                                size="sm"
-                                className={
-                                  checked ? classes.checkedText : undefined
-                                }
-                              >
-                                {step.title}
-                              </Text>
-                              {step.appliance && (
-                                <Badge color="sky" variant="light" size="xs">
-                                  {step.appliance}
-                                </Badge>
-                              )}
-                            </Group>
+                          {checked && <CheckIcon size={16} />}
+                        </span>
+                        <Stack gap={4} style={{ flex: 1, minWidth: 0 }}>
+                          <Group gap={6} wrap="wrap">
                             <Text
+                              fw={700}
                               size="sm"
-                              fw={600}
-                              c="var(--color-ink-soft)"
                               className={
                                 checked ? classes.checkedText : undefined
                               }
                             >
-                              {step.instruction}
+                              {step.title}
                             </Text>
-                          </Stack>
-                        </button>
-                      </Group>
+                            {step.appliance && (
+                              <Badge color="sky" variant="light" size="xs">
+                                {step.appliance}
+                              </Badge>
+                            )}
+                          </Group>
+                          <Text
+                            size="sm"
+                            fw={600}
+                            c="var(--color-ink-soft)"
+                            className={
+                              checked ? classes.checkedText : undefined
+                            }
+                          >
+                            {step.instruction}
+                          </Text>
+                        </Stack>
+                      </button>
 
-                      <Group gap="xs" wrap="wrap" pl={38}>
+                      <Box className={classes.stepMetaRow}>
                         {step.timerMinutes && (
                           <button
                             type="button"
@@ -418,7 +439,7 @@ export function SessionsView({
                             </button>
                           );
                         })}
-                      </Group>
+                      </Box>
                     </Box>
                   );
                 })}
@@ -429,37 +450,36 @@ export function SessionsView({
           {/* Finish session CTA */}
           <Box className={classes.panelGrass}>
             <Stack gap="sm">
-              <Group justify="space-between" align="center" wrap="wrap" gap="sm">
-                <Stack gap={2}>
-                  <Text fw={700} size="md">
-                    ¿Sesión terminada?
-                  </Text>
-                  <Text size="sm" fw={600} c="var(--color-ink-soft)">
-                    Carga los {blockDishes.length} platos de este bloque al
-                    congelador de una vez con la fecha de hoy ({todayStr}).
-                  </Text>
-                </Stack>
+              <Stack gap={2}>
+                <Text fw={700} size="md">
+                  ¿Sesión terminada?
+                </Text>
+                <Text size="sm" fw={600} c="var(--color-ink-soft)">
+                  Carga los {blockDishes.length} platos del Bloque{" "}
+                  {activeBlock.id} al congelador de una vez con fecha {todayStr}.
+                </Text>
+              </Stack>
 
-                <Group gap="xs" wrap="wrap">
+              <Group gap="xs" wrap="wrap">
+                <button
+                  type="button"
+                  onClick={handleStockBlock}
+                  className={classes.primaryBtn}
+                  style={{ flex: "1 1 240px" }}
+                >
+                  <SnowflakeIcon size={18} />
+                  Cargar Bloque {activeBlock.id} al congelador (+1 tanda)
+                </button>
+
+                {completedInBlock > 0 && (
                   <button
                     type="button"
-                    onClick={handleStockBlock}
-                    className={classes.primaryBtn}
+                    onClick={() => onClearBlockSteps(blockStepIds)}
+                    className={classes.secondaryBtn}
                   >
-                    <SnowflakeIcon size={18} />
-                    Cargar Bloque {activeBlock.id} al congelador (+1 tanda)
+                    Reiniciar pasos
                   </button>
-
-                  {completedInBlock > 0 && (
-                    <button
-                      type="button"
-                      onClick={() => onClearBlockSteps(blockStepIds)}
-                      className={classes.secondaryBtn}
-                    >
-                      Reiniciar pasos del bloque
-                    </button>
-                  )}
-                </Group>
+                )}
               </Group>
 
               {stockNotice && (
@@ -470,12 +490,29 @@ export function SessionsView({
             </Stack>
           </Box>
 
-          {/* Suggested freezer labels table */}
+          {/* Suggested freezer labels: Cards on mobile, Table on desktop */}
           <Stack gap="xs">
             <Title order={3} className={classes.subHeading}>
               Etiquetas para el congelador · Bloque {activeBlock.id}
             </Title>
-            <Box style={{ overflowX: "auto" }}>
+
+            <Box className={classes.labelCardsMobile}>
+              {blockDishes.map((dish) => (
+                <Box key={dish.id} className={classes.labelCardItem}>
+                  <Text fw={700} size="sm">
+                    {dish.name}
+                  </Text>
+                  <Text size="xs" fw={600} c="var(--color-ink-soft)">
+                    {dish.freezeFormat}
+                  </Text>
+                  <span className={classes.labelCode}>
+                    {dish.freezeLabel} - {todayStr}
+                  </span>
+                </Box>
+              ))}
+            </Box>
+
+            <Box className={classes.labelTableWrap}>
               <table className={classes.labelTable}>
                 <thead>
                   <tr>

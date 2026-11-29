@@ -2,7 +2,7 @@
   position: relative;
   min-height: 100dvh;
   overflow-x: clip;
-  padding: 20px 16px 48px;
+  padding: 14px 14px calc(92px + env(safe-area-inset-bottom, 0px));
   background-color: var(--color-canvas);
   color: var(--color-ink);
 }
@@ -12,19 +12,19 @@
   z-index: 1;
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 16px;
 }
 
 .topbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
 }
 
 .context {
   height: 34px;
-  padding-inline: 14px;
+  padding-inline: 12px;
   border: 2px solid color-mix(in srgb, var(--color-sky) 35%, var(--color-line));
   background-color: var(--color-sky-soft);
   color: var(--color-ink);
@@ -45,12 +45,12 @@
   flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 16px;
+  gap: 12px;
 }
 
 .title.title {
   font-family: var(--font-display);
-  font-size: clamp(2.15rem, 5vw, 3.25rem);
+  font-size: clamp(1.95rem, 6.5vw, 3.15rem);
   font-weight: 400;
   line-height: 0.98;
   letter-spacing: -0.04em;
@@ -60,77 +60,74 @@
 .lead {
   max-width: 600px;
   color: var(--color-ink-soft);
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 600;
-  line-height: 1.5;
+  line-height: 1.45;
 }
 
 .kpiStrip {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 6px;
 }
 
 .kpiPill {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  min-height: 36px;
-  padding: 6px 14px;
+  min-height: 32px;
+  padding: 4px 12px;
   border: 2px solid var(--color-line);
   border-radius: var(--radius-full);
   background-color: var(--color-paper);
   color: var(--color-ink);
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 700;
 }
 
-/* Primary 5-tab navigation bar */
+/* Mobile-first fixed bottom navigation dock (switches to sticky top bar at >= 681px) */
 .tabBar {
-  position: sticky;
-  top: 10px;
-  z-index: 20;
-  display: flex;
-  gap: 8px;
-  overflow-x: auto;
-  padding: 8px;
-  border: 2px solid var(--color-line);
-  border-radius: var(--radius-lg);
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 40;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 2px;
+  padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
+  border-top: 2px solid var(--color-line);
   background-color: var(--color-paper);
-  box-shadow: var(--shadow-card);
-  scrollbar-width: none;
-}
-
-.tabBar::-webkit-scrollbar {
-  display: none;
+  box-shadow: 0 -8px 24px rgba(93, 0, 69, 0.1);
 }
 
 .tabButton {
-  display: inline-flex;
-  flex: 1 0 auto;
-  min-height: 44px;
+  position: relative;
+  display: flex;
+  min-height: 52px;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  padding: 8px 16px;
+  gap: 3px;
+  padding: 5px 2px;
   border: 2px solid transparent;
-  border-radius: var(--radius-full);
+  border-radius: 16px;
   background-color: transparent;
-  color: var(--color-ink);
-  font-family: var(--font-display);
-  font-size: 16px;
+  color: var(--color-ink-soft);
+  font-family: var(--font-text);
+  font-size: 10.5px;
   font-weight: 700;
+  line-height: 1.1;
   cursor: pointer;
-  white-space: nowrap;
   transition:
     background-color 180ms ease,
     border-color 180ms ease,
-    color 180ms ease,
-    transform 180ms ease;
+    color 180ms ease;
 }
 
 .tabButton:hover {
   background-color: var(--color-plum-soft);
+  color: var(--color-ink);
 }
 
 .tabButton:focus-visible {
@@ -141,26 +138,37 @@
 .tabButtonActive {
   background-color: var(--color-coral-strong);
   color: var(--color-paper);
-  box-shadow: var(--shadow-action);
 }
 
 .tabButtonActive:hover {
   background-color: var(--color-coral-dark);
+  color: var(--color-paper);
+}
+
+.tabLabel {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .tabBadge {
+  position: absolute;
+  top: 3px;
+  right: 4px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 22px;
-  height: 22px;
-  padding-inline: 6px;
+  min-width: 18px;
+  height: 18px;
+  padding-inline: 4px;
   border-radius: var(--radius-full);
-  background-color: var(--color-sun-soft);
+  background-color: var(--color-sun);
   color: var(--color-ink);
   font-family: var(--font-text);
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 700;
+  line-height: 1;
 }
 
 .tabButtonActive .tabBadge {
@@ -171,36 +179,36 @@
 /* Surfaces & Cards */
 .panel {
   border: 2px solid var(--color-line);
-  border-radius: var(--radius-lg);
+  border-radius: 26px;
   background-color: var(--color-paper);
   box-shadow: var(--shadow-card);
-  padding: 20px;
+  padding: 16px;
 }
 
 .panelSoft {
   border: 2px solid var(--color-line);
-  border-radius: var(--radius-lg);
+  border-radius: 26px;
   background-color: var(--color-sun-soft);
-  padding: 18px 20px;
+  padding: 16px;
 }
 
 .panelSky {
   border: 2px solid color-mix(in srgb, var(--color-sky) 35%, var(--color-line));
-  border-radius: var(--radius-lg);
+  border-radius: 26px;
   background-color: var(--color-sky-soft);
-  padding: 18px 20px;
+  padding: 16px;
 }
 
 .panelGrass {
   border: 2px solid color-mix(in srgb, var(--color-grass) 35%, var(--color-line));
-  border-radius: var(--radius-lg);
+  border-radius: 26px;
   background-color: var(--color-grass-soft);
-  padding: 18px 20px;
+  padding: 16px;
 }
 
 .sectionHeading.sectionHeading {
   font-family: var(--font-display);
-  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-size: clamp(1.35rem, 4.2vw, 1.95rem);
   font-weight: 400;
   line-height: 1.08;
   letter-spacing: -0.025em;
@@ -209,23 +217,17 @@
 
 .subHeading.subHeading {
   font-family: var(--font-display);
-  font-size: 1.25rem;
+  font-size: 1.2rem;
   font-weight: 400;
   line-height: 1.15;
   color: var(--color-ink);
 }
 
-/* Day / Segment Pills */
-.pillRow {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
+/* Day Strip */
 .dayStrip {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 6px;
+  gap: 4px;
 }
 
 .dayPill {
@@ -234,20 +236,19 @@
   align-items: center;
   justify-content: center;
   gap: 4px;
-  min-height: 52px;
-  padding: 6px 4px;
+  min-height: 50px;
+  padding: 6px 2px;
   border: 2px solid var(--color-line);
-  border-radius: var(--radius-md);
-  background-color: var(--color-paper);
+  border-radius: 16px;
+  background-color: var(--color-canvas);
   color: var(--color-ink);
   font-family: var(--font-text);
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 700;
   cursor: pointer;
   transition:
     background-color 180ms ease,
-    border-color 180ms ease,
-    transform 180ms ease;
+    border-color 180ms ease;
 }
 
 .dayPill:hover {
@@ -272,7 +273,7 @@
 
 .dayDots {
   display: inline-flex;
-  gap: 4px;
+  gap: 3px;
 }
 
 .dayDot {
@@ -294,12 +295,26 @@
   background-color: var(--color-sun);
 }
 
+/* Horizontal scrolling chip rail for narrow screens */
+.chipRail {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+}
+
+.chipRail::-webkit-scrollbar {
+  display: none;
+}
+
 .filterChip {
   display: inline-flex;
+  flex-shrink: 0;
   align-items: center;
   gap: 6px;
   min-height: 40px;
-  padding: 6px 14px;
+  padding: 6px 13px;
   border: 2px solid var(--color-line);
   border-radius: var(--radius-full);
   background-color: var(--color-paper);
@@ -332,16 +347,155 @@
   background-color: var(--color-ink);
 }
 
+/* Dish Photos */
+.mealPhotoWrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 20px;
+  background-color: var(--color-plum-soft);
+  border: 2px solid var(--color-line);
+}
+
+.mealPhoto {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photoOverlayRow {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  left: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  pointer-events: none;
+}
+
+.photoPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 28px;
+  padding: 3px 10px;
+  border: 2px solid var(--color-ink);
+  border-radius: var(--radius-full);
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  box-shadow: 0 3px 10px rgba(93, 0, 69, 0.16);
+}
+
+.photoPillGrass {
+  background-color: var(--color-grass-soft);
+  border-color: var(--color-grass);
+}
+
+.photoPillSun {
+  background-color: var(--color-sun-soft);
+  border-color: var(--color-ink);
+}
+
+.dishThumb {
+  display: block;
+  flex-shrink: 0;
+  width: 68px;
+  height: 68px;
+  border-radius: 16px;
+  object-fit: cover;
+  border: 2px solid var(--color-line);
+  background-color: var(--color-plum-soft);
+}
+
+.dishThumbSm {
+  display: block;
+  flex-shrink: 0;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  object-fit: cover;
+  border: 2px solid var(--color-line);
+  background-color: var(--color-plum-soft);
+}
+
+/* Horizontal dish gallery strip in Sessions */
+.sessionDishRail {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 2px 2px 6px;
+  scrollbar-width: none;
+}
+
+.sessionDishRail::-webkit-scrollbar {
+  display: none;
+}
+
+.sessionDishCard {
+  display: flex;
+  flex: 0 0 144px;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  border: 2px solid var(--color-line);
+  border-radius: 18px;
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 160ms ease,
+    transform 160ms ease;
+}
+
+.sessionDishCard:hover {
+  border-color: var(--color-ink);
+  transform: translateY(-2px);
+}
+
+.sessionDishCard:focus-visible {
+  outline: 3px solid var(--color-coral-strong);
+  outline-offset: 2px;
+}
+
+.sessionDishPhoto {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 12px;
+  object-fit: cover;
+  background-color: var(--color-plum-soft);
+}
+
+.sessionDishName {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.25;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
 /* Meal Hero Card (Today) */
 .mealCard {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
   border: 2px solid var(--color-line);
-  border-radius: var(--radius-lg);
+  border-radius: 28px;
   background-color: var(--color-paper);
   box-shadow: var(--shadow-card);
-  padding: 20px;
+  padding: 14px;
   transition:
     border-color 180ms ease,
     transform 180ms ease;
@@ -354,19 +508,30 @@
 
 .mealTitle.mealTitle {
   font-family: var(--font-display);
-  font-size: clamp(1.45rem, 2.8vw, 1.85rem);
+  font-size: clamp(1.38rem, 4.5vw, 1.8rem);
   font-weight: 400;
   line-height: 1.08;
   letter-spacing: -0.025em;
   color: var(--color-ink);
 }
 
+.mealActions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: auto;
+}
+
+.mealPrimaryAction {
+  grid-column: 1 / -1;
+}
+
 .infoBox {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 5px;
   padding: 12px 14px;
-  border-radius: var(--radius-md);
+  border-radius: 18px;
   background-color: var(--color-canvas);
   border: 1.5px solid var(--color-line);
 }
@@ -380,7 +545,7 @@
 }
 
 .infoValue {
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 600;
   line-height: 1.45;
   color: var(--color-ink);
@@ -393,7 +558,7 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 10px 20px;
+  padding: 10px 18px;
   border: 2px solid transparent;
   border-radius: var(--radius-full);
   background-color: var(--color-coral-strong);
@@ -403,6 +568,7 @@
   font-size: 16px;
   font-weight: 700;
   cursor: pointer;
+  text-align: center;
   transition:
     background-color 180ms ease,
     transform 180ms ease,
@@ -429,7 +595,7 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 10px 20px;
+  padding: 10px 18px;
   border: 2px solid var(--color-grass);
   border-radius: var(--radius-full);
   background-color: var(--color-grass-soft);
@@ -438,9 +604,8 @@
   font-size: 16px;
   font-weight: 700;
   cursor: pointer;
-  transition:
-    background-color 180ms ease,
-    transform 180ms ease;
+  text-align: center;
+  transition: background-color 180ms ease;
 }
 
 .doneBtn:hover {
@@ -457,16 +622,17 @@
   min-height: 44px;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  padding: 8px 16px;
+  gap: 7px;
+  padding: 8px 14px;
   border: 2px solid var(--color-line);
   border-radius: var(--radius-full);
   background-color: var(--color-paper);
   color: var(--color-ink);
   font-family: var(--font-text);
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 700;
   cursor: pointer;
+  text-align: center;
   transition:
     background-color 180ms ease,
     border-color 180ms ease;
@@ -494,9 +660,9 @@
   gap: 12px;
   width: 100%;
   min-height: 48px;
-  padding: 12px 14px;
+  padding: 12px;
   border: 2px solid var(--color-line);
-  border-radius: var(--radius-md);
+  border-radius: 18px;
   background-color: var(--color-paper);
   color: var(--color-ink);
   text-align: left;
@@ -546,6 +712,14 @@
   color: var(--color-ink-soft);
 }
 
+.stepMetaRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding-left: 0;
+}
+
 /* Progress bar */
 .progressTrack {
   width: 100%;
@@ -568,10 +742,10 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding: 14px 18px;
+  gap: 10px;
+  padding: 14px 16px;
   border: 2px solid var(--color-ink);
-  border-radius: var(--radius-lg);
+  border-radius: 24px;
   background-color: var(--color-sun-soft);
   box-shadow: var(--shadow-card);
 }
@@ -583,7 +757,7 @@
 
 .timerDigits {
   font-family: var(--font-display);
-  font-size: 28px;
+  font-size: 26px;
   font-weight: 700;
   line-height: 1;
   font-variant-numeric: tabular-nums;
@@ -593,12 +767,12 @@
 /* Plan Grid Slot Button */
 .slotCard {
   display: flex;
-  flex-direction: column;
-  gap: 8px;
+  align-items: flex-start;
+  gap: 12px;
   width: 100%;
-  padding: 14px;
+  padding: 12px;
   border: 2px solid var(--color-line);
-  border-radius: var(--radius-md);
+  border-radius: 20px;
   background-color: var(--color-canvas);
   color: var(--color-ink);
   text-align: left;
@@ -625,15 +799,23 @@
   background-color: var(--color-grass-soft);
 }
 
+.slotBody {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+}
+
 /* Block selector card */
 .blockCard {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
   width: 100%;
-  padding: 16px;
+  padding: 13px;
   border: 2px solid var(--color-line);
-  border-radius: var(--radius-lg);
+  border-radius: 22px;
   background-color: var(--color-paper);
   box-shadow: var(--shadow-card);
   color: var(--color-ink);
@@ -647,7 +829,7 @@
 
 .blockCard:hover {
   border-color: var(--color-ink);
-  transform: translateY(-4px);
+  transform: translateY(-3px);
   box-shadow: var(--shadow-card-hover);
 }
 
@@ -661,9 +843,60 @@
   background-color: var(--color-sky-soft);
 }
 
+/* Freezer Inventory Card (stacks cleanly on mobile, inline on wider viewports) */
+.inventoryCard {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+  border: 2px solid var(--color-line);
+  border-radius: 22px;
+  background-color: var(--color-paper);
+  box-shadow: var(--shadow-card);
+}
+
+.inventoryCardStocked {
+  border-color: var(--color-grass);
+}
+
+.inventoryTop {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  text-align: left;
+  color: inherit;
+  cursor: pointer;
+}
+
+.inventoryTop:focus-visible {
+  outline: 3px solid var(--color-coral-strong);
+  outline-offset: 3px;
+  border-radius: 14px;
+}
+
+.inventoryFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1.5px solid var(--color-line);
+}
+
+.quickBlockGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
 /* Stepper controls for freezer stock */
 .stepper {
   display: inline-flex;
+  flex-shrink: 0;
   align-items: center;
   gap: 6px;
 }
@@ -700,7 +933,7 @@
 }
 
 .stepperValue {
-  min-width: 34px;
+  min-width: 30px;
   text-align: center;
   font-family: var(--font-display);
   font-size: 20px;
@@ -748,7 +981,27 @@
   border-color: var(--color-ink);
 }
 
-/* Label table */
+/* Label Cards on Mobile / Table on Desktop */
+.labelCardsMobile {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.labelCardItem {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px;
+  border: 1.5px solid var(--color-line);
+  border-radius: 16px;
+  background-color: var(--color-canvas);
+}
+
+.labelTableWrap {
+  display: none;
+}
+
 .labelTable {
   width: 100%;
   border-collapse: collapse;
@@ -773,31 +1026,138 @@
 
 .labelCode {
   display: inline-block;
-  padding: 2px 8px;
+  padding: 3px 8px;
   border-radius: 8px;
-  background-color: var(--color-canvas);
+  background-color: var(--color-paper);
   border: 1.5px solid var(--color-line);
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 12px;
   font-weight: 700;
   color: var(--color-ink);
+  word-break: break-word;
 }
 
 .footer {
-  margin-top: 8px;
+  margin-top: 4px;
   text-align: center;
   color: var(--color-ink-soft);
   font-size: 13px;
   font-weight: 600;
 }
 
-@media (min-width: 640px) {
+@media (min-width: 540px) {
+  .dishThumb {
+    width: 80px;
+    height: 80px;
+  }
+
+  .stepMetaRow {
+    padding-left: 38px;
+  }
+
+  .quickBlockGrid {
+    display: flex;
+    flex-wrap: wrap;
+  }
+}
+
+@media (min-width: 681px) {
   .main {
     padding: 24px 28px 56px;
   }
 
-  .panel {
-    padding: 24px;
+  .shell {
+    gap: 20px;
+  }
+
+  .lead {
+    font-size: 15px;
+  }
+
+  .kpiPill {
+    min-height: 36px;
+    padding: 6px 14px;
+    font-size: 13px;
+  }
+
+  .tabBar {
+    position: sticky;
+    top: 10px;
+    right: auto;
+    bottom: auto;
+    left: auto;
+    display: flex;
+    gap: 8px;
+    padding: 8px;
+    border: 2px solid var(--color-line);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+  }
+
+  .tabButton {
+    flex: 1 0 auto;
+    min-height: 44px;
+    flex-direction: row;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: var(--radius-full);
+    color: var(--color-ink);
+    font-family: var(--font-display);
+    font-size: 16px;
+  }
+
+  .tabButtonActive {
+    box-shadow: var(--shadow-action);
+  }
+
+  .tabBadge {
+    position: static;
+    min-width: 22px;
+    height: 22px;
+    padding-inline: 6px;
+    font-size: 11px;
+    background-color: var(--color-sun-soft);
+  }
+
+  .panel,
+  .panelSoft,
+  .panelSky,
+  .panelGrass {
+    border-radius: var(--radius-lg);
+    padding: 22px;
+  }
+
+  .mealCard {
+    border-radius: var(--radius-lg);
+    padding: 18px;
+    gap: 14px;
+  }
+
+  .mealActions {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .mealPrimaryAction {
+    flex: 1 1 190px;
+  }
+
+  .dayStrip {
+    gap: 6px;
+  }
+
+  .dayPill {
+    font-size: 13px;
+    min-height: 52px;
+  }
+
+  .labelCardsMobile {
+    display: none;
+  }
+
+  .labelTableWrap {
+    display: block;
+    overflow-x: auto;
   }
 }
 
@@ -813,12 +1173,14 @@
   .progressFill,
   .slotCard,
   .blockCard,
+  .sessionDishCard,
   .stepperBtn {
     transition: none;
   }
 
   .slotCard:hover,
   .blockCard:hover,
+  .sessionDishCard:hover,
   .primaryBtn:active {
     transform: none;
   }

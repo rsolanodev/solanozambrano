@@ -148,14 +148,14 @@ export function FreezerView({
   };
 
   return (
-    <Stack gap="lg">
+    <Stack gap="md">
       {/* Summary + quick block load */}
       <Box className={classes.panel}>
-        <Stack gap="md">
-          <Group justify="space-between" align="center" wrap="wrap" gap="sm">
+        <Stack gap="sm">
+          <Group justify="space-between" align="center" wrap="wrap" gap="xs">
             <Stack gap={2}>
               <Group gap={6}>
-                <SnowflakeIcon size={18} />
+                <SnowflakeIcon size={16} />
                 <Text className="text-label" c="var(--color-coral-strong)">
                   Inventario real del congelador
                 </Text>
@@ -174,7 +174,7 @@ export function FreezerView({
                   !showAll ? classes.filterChipActive : ""
                 }`}
               >
-                Solo con stock ({stockedCount})
+                Con stock ({stockedCount})
               </button>
               <button
                 type="button"
@@ -184,16 +184,16 @@ export function FreezerView({
                   showAll ? classes.filterChipActive : ""
                 }`}
               >
-                Todos los 30 platos
+                Todos (30)
               </button>
             </Group>
           </Group>
 
           <Stack gap={6}>
             <Text size="xs" fw={700} tt="uppercase" c="var(--color-ink-soft)">
-              Carga rápida por bloque (+1 tanda a todos los platos del bloque)
+              Carga rápida por bloque (+1 tanda)
             </Text>
-            <Group gap="xs" wrap="wrap">
+            <Box className={classes.quickBlockGrid}>
               {batchBlocks.map((block) => (
                 <button
                   key={block.id}
@@ -205,14 +205,14 @@ export function FreezerView({
                   Bloque {block.id} ({block.dishIds.length})
                 </button>
               ))}
-            </Group>
+            </Box>
           </Stack>
 
           <input
             type="search"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Filtrar inventario por nombre o código (ej. ID18)..."
+            placeholder="Filtrar inventario por nombre o código..."
             aria-label="Filtrar platos en el congelador"
             className={classes.searchInput}
           />
@@ -240,7 +240,7 @@ export function FreezerView({
           </Stack>
         </Box>
       ) : (
-        <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="sm">
+        <SimpleGrid cols={{ base: 1, md: 2 }} spacing="sm">
           {visibleDishes.map((dish) => {
             const entry = state.freezerStock[dish.id];
             const portions = entry?.portions ?? 0;
@@ -248,49 +248,51 @@ export function FreezerView({
             return (
               <Box
                 key={dish.id}
-                className={classes.panel}
-                style={{
-                  padding: "16px",
-                  borderColor:
-                    portions > 0 ? "var(--color-grass)" : "var(--color-line)",
-                }}
+                className={`${classes.inventoryCard} ${
+                  portions > 0 ? classes.inventoryCardStocked : ""
+                }`}
               >
-                <Group justify="space-between" align="center" wrap="nowrap" gap="sm">
-                  <button
-                    type="button"
-                    onClick={() => onOpenDish(dish)}
-                    style={{
-                      flex: 1,
-                      background: "transparent",
-                      border: 0,
-                      padding: 0,
-                      textAlign: "left",
-                      color: "inherit",
-                      cursor: "pointer",
-                    }}
+                <button
+                  type="button"
+                  onClick={() => onOpenDish(dish)}
+                  className={classes.inventoryTop}
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={dish.image}
+                    alt=""
+                    className={classes.dishThumb}
+                    loading="lazy"
+                  />
+                  <Stack gap={4} style={{ flex: 1, minWidth: 0 }}>
+                    <Group gap={6} wrap="wrap">
+                      <Badge color="sky" variant="light" size="xs">
+                        {dish.code}
+                      </Badge>
+                      <Badge color="sun" variant="light" size="xs">
+                        Bloque {dish.blockId}
+                      </Badge>
+                      {entry && (
+                        <Badge color="grass" variant="light" size="xs">
+                          {entry.updatedAt}
+                        </Badge>
+                      )}
+                    </Group>
+                    <Text fw={700} size="sm" lh={1.25}>
+                      {dish.name}
+                    </Text>
+                  </Stack>
+                </button>
+
+                <Box className={classes.inventoryFooter}>
+                  <Text
+                    size="xs"
+                    fw={600}
+                    c="var(--color-ink-soft)"
+                    style={{ flex: 1, minWidth: 0 }}
                   >
-                    <Stack gap={4}>
-                      <Group gap={6} wrap="wrap">
-                        <Badge color="sky" variant="light" size="xs">
-                          {dish.code}
-                        </Badge>
-                        <Badge color="sun" variant="light" size="xs">
-                          Bloque {dish.blockId}
-                        </Badge>
-                        {entry && (
-                          <Badge color="grass" variant="light" size="xs">
-                            Congelado {entry.updatedAt}
-                          </Badge>
-                        )}
-                      </Group>
-                      <Text fw={700} size="sm">
-                        {dish.name}
-                      </Text>
-                      <Text size="xs" fw={600} c="var(--color-ink-soft)">
-                        {dish.freezeFormat}
-                      </Text>
-                    </Stack>
-                  </button>
+                    {dish.freezeFormat}
+                  </Text>
 
                   <Box className={classes.stepper}>
                     <button
@@ -312,7 +314,7 @@ export function FreezerView({
                       <PlusIcon size={16} />
                     </button>
                   </Box>
-                </Group>
+                </Box>
               </Box>
             );
           })}
@@ -321,7 +323,7 @@ export function FreezerView({
 
       {/* Quick Guide: Freezer to table (PDF page 10) */}
       <Box className={classes.panelSky}>
-        <Stack gap="md">
+        <Stack gap="sm">
           <Stack gap={4}>
             <Text className="text-label" c="var(--color-ink)">
               Referencia rápida · Modo Sync Ninja Foodi FlexDrawer
@@ -359,7 +361,7 @@ export function FreezerView({
 
       {/* Export / Import & Cycle reset */}
       <Box className={classes.panel}>
-        <Stack gap="md">
+        <Stack gap="sm">
           <Stack gap={4}>
             <Text className="text-label" c="var(--color-coral-strong)">
               Sincronización y copia de seguridad
@@ -416,15 +418,14 @@ export function FreezerView({
               placeholder='Pega aquí el JSON exportado (empieza por { "version": 1 ... })'
               className={classes.backupTextarea}
             />
-            <Group gap="xs" wrap="wrap">
-              <button
-                type="button"
-                onClick={handleImportText}
-                className={classes.primaryBtn}
-              >
-                Restaurar copia pegada
-              </button>
-            </Group>
+            <button
+              type="button"
+              onClick={handleImportText}
+              className={classes.primaryBtn}
+              style={{ alignSelf: "flex-start" }}
+            >
+              Restaurar copia pegada
+            </button>
           </Stack>
 
           {backupFeedback && (
@@ -435,7 +436,7 @@ export function FreezerView({
                   ? classes.panelGrass
                   : classes.panelSoft
               }
-              style={{ padding: "12px 16px" }}
+              style={{ padding: "12px 14px" }}
             >
               <Text size="sm" fw={700}>
                 {backupFeedback.text}
@@ -446,19 +447,17 @@ export function FreezerView({
           <Box
             style={{
               borderTop: "2px solid var(--color-line)",
-              paddingTop: "16px",
+              paddingTop: "14px",
             }}
           >
-            <Group justify="space-between" align="center" wrap="wrap" gap="sm">
-              <Group gap="xs" wrap="wrap">
-                <button
-                  type="button"
-                  onClick={() => onResetWeek(state.activeWeek)}
-                  className={classes.secondaryBtn}
-                >
-                  Reiniciar Semana {state.activeWeek} (conserva congelador)
-                </button>
-              </Group>
+            <Group justify="space-between" align="center" wrap="wrap" gap="xs">
+              <button
+                type="button"
+                onClick={() => onResetWeek(state.activeWeek)}
+                className={classes.secondaryBtn}
+              >
+                Reiniciar Semana {state.activeWeek} (conserva congelador)
+              </button>
 
               {!confirmResetAll ? (
                 <button

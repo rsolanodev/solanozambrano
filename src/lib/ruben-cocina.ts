@@ -22,6 +22,7 @@ export type BlockId = 1 | 2 | 3 | 4;
 export type Dish = {
   id: number;
   code: string;
+  image: string;
   week: MealWeek;
   day: WeekDay | "Flexible";
   moment: MealMoment;
@@ -150,7 +151,11 @@ export const goldenRules: GoldenRule[] = [
   },
 ];
 
-export const dishes: Dish[] = [
+export function getDishImagePath(id: number): string {
+  return `/ruben/cocina/platos/id${String(id).padStart(2, "0")}.webp`;
+}
+
+const rawDishes: Array<Omit<Dish, "image">> = [
   {
     id: 1,
     code: "ID01",
@@ -1036,6 +1041,11 @@ export const dishes: Dish[] = [
     quickSide: "Ensalada verde sencilla",
   },
 ];
+
+export const dishes: Dish[] = rawDishes.map((dish) => ({
+  ...dish,
+  image: getDishImagePath(dish.id),
+}));
 
 export const batchBlocks: BatchBlock[] = [
   {

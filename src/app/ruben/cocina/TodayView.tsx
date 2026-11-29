@@ -46,7 +46,12 @@ type TodayViewProps = {
   onToggleSlotDone: (week: 1 | 2, day: WeekDay, moment: MealMoment) => void;
   onToggleDefrost: (week: 1 | 2, day: WeekDay, moment: MealMoment) => void;
   onOpenDish: (dish: Dish) => void;
-  onOpenSwap: (week: 1 | 2, day: WeekDay, moment: MealMoment, currentDishId: number) => void;
+  onOpenSwap: (
+    week: 1 | 2,
+    day: WeekDay,
+    moment: MealMoment,
+    currentDishId: number
+  ) => void;
 };
 
 export function TodayView({
@@ -66,11 +71,11 @@ export function TodayView({
   const tomorrow = getNextDaySlot(week, selectedDay);
 
   return (
-    <Stack gap="lg">
+    <Stack gap="md">
       {/* Week selector + 7-day strip */}
       <Box className={classes.panel}>
-        <Stack gap="md">
-          <Group justify="space-between" align="center" wrap="wrap" gap="sm">
+        <Stack gap="sm">
+          <Group justify="space-between" align="center" wrap="wrap" gap="xs">
             <Stack gap={2}>
               <Text className="text-label" c="var(--color-coral-strong)">
                 Rutina diaria · Semana {week}
@@ -98,7 +103,11 @@ export function TodayView({
             </Group>
           </Group>
 
-          <Box className={classes.dayStrip} role="group" aria-label="Días de la semana">
+          <Box
+            className={classes.dayStrip}
+            role="group"
+            aria-label="Días de la semana"
+          >
             {WEEK_DAYS.map((day) => {
               const lunchDone = Boolean(
                 state.completedSlots[makeSlotKey(week, day, "Comida")]
@@ -136,12 +145,12 @@ export function TodayView({
             })}
           </Box>
 
-          <Stack gap={6}>
+          <Stack gap={4}>
             <Group justify="space-between">
-              <Text size="sm" fw={700}>
+              <Text size="xs" fw={700}>
                 Progreso Semana {week}: {completedCount} de 14 comidas
               </Text>
-              <Text size="sm" fw={700} c="var(--color-ink-soft)">
+              <Text size="xs" fw={700} c="var(--color-ink-soft)">
                 {progressPercent}%
               </Text>
             </Group>
@@ -156,7 +165,7 @@ export function TodayView({
       </Box>
 
       {/* Today's Lunch & Dinner */}
-      <SimpleGrid cols={{ base: 1, md: 2 }} spacing="lg">
+      <SimpleGrid cols={{ base: 1, md: 2 }} spacing="md">
         {MEAL_MOMENTS.map((moment) => {
           const dish = getEffectiveDishForSlot(state, week, selectedDay, moment);
           if (!dish) return null;
@@ -175,51 +184,48 @@ export function TodayView({
                 isDone ? classes.mealCardDone : ""
               }`}
             >
-              <Group justify="space-between" align="center" wrap="wrap" gap="xs">
-                <Group gap={6}>
-                  {moment === "Comida" ? (
-                    <SunIcon size={18} />
-                  ) : (
-                    <MoonIcon size={18} />
-                  )}
-                  <Text className="text-label" c="var(--color-coral-strong)">
+              <Box className={classes.mealPhotoWrap}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={dish.image}
+                  alt={dish.name}
+                  className={classes.mealPhoto}
+                  loading="eager"
+                />
+                <Box className={classes.photoOverlayRow}>
+                  <span className={classes.photoPill}>
+                    {moment === "Comida" ? (
+                      <SunIcon size={13} />
+                    ) : (
+                      <MoonIcon size={13} />
+                    )}
                     {moment} · {dish.code}
-                  </Text>
-                </Group>
+                  </span>
 
-                <Group gap={6}>
+                  <span
+                    className={`${classes.photoPill} ${
+                      stock > 0 ? classes.photoPillGrass : classes.photoPillSun
+                    }`}
+                  >
+                    {stock > 0 ? `Congelador: ${stock}` : "Sin stock"}
+                  </span>
+                </Box>
+              </Box>
+
+              <Stack gap={4}>
+                <Group justify="space-between" align="flex-start" gap="xs">
+                  <Title order={3} className={classes.mealTitle}>
+                    {dish.name}
+                  </Title>
                   {isSwapped && (
                     <Badge color="coral" variant="light" size="sm">
                       Cambiado
                     </Badge>
                   )}
-                  <Badge
-                    color={stock > 0 ? "grass" : "sun"}
-                    variant="light"
-                    size="sm"
-                  >
-                    {stock > 0
-                      ? `En congelador: ${stock}`
-                      : "Sin stock en congelador"}
-                  </Badge>
                 </Group>
-              </Group>
-
-              <Stack gap={6}>
-                <Title order={3} className={classes.mealTitle}>
-                  {dish.name}
-                </Title>
-                <Group gap={6}>
-                  <Badge color="sky" variant="light" size="sm">
-                    {dish.appliance}
-                  </Badge>
-                  <Badge color="sun" variant="light" size="sm">
-                    {dish.origin}
-                  </Badge>
-                  <Badge color="grass" variant="light" size="sm">
-                    Bloque {dish.blockId}
-                  </Badge>
-                </Group>
+                <Text size="xs" fw={700} c="var(--color-ink-soft)">
+                  {dish.appliance} · {dish.origin} · Bloque {dish.blockId}
+                </Text>
               </Stack>
 
               <Box className={classes.infoBox}>
@@ -230,16 +236,17 @@ export function TodayView({
                 </span>
               </Box>
 
-              <Text size="sm" fw={600} c="var(--color-ink-soft)">
+              <Text size="xs" fw={600} c="var(--color-ink-soft)">
                 <strong>Postparto y Alaia:</strong> {dish.adaptation}
               </Text>
 
-              <Group gap="xs" wrap="wrap" mt="auto">
+              <Box className={classes.mealActions}>
                 <button
                   type="button"
                   onClick={() => onToggleSlotDone(week, selectedDay, moment)}
-                  className={isDone ? classes.doneBtn : classes.primaryBtn}
-                  style={{ flex: "1 1 190px" }}
+                  className={`${
+                    isDone ? classes.doneBtn : classes.primaryBtn
+                  } ${classes.mealPrimaryAction}`}
                 >
                   <CheckIcon size={18} />
                   {isDone
@@ -266,7 +273,7 @@ export function TodayView({
                   <SwapIcon size={16} />
                   Cambiar
                 </button>
-              </Group>
+              </Box>
             </Box>
           );
         })}
@@ -274,20 +281,18 @@ export function TodayView({
 
       {/* Tonight's Defrost Reminder for Tomorrow */}
       <Box className={classes.panelSky}>
-        <Stack gap="md">
-          <Group justify="space-between" align="center" wrap="wrap" gap="xs">
-            <Stack gap={2}>
-              <Group gap={6}>
-                <SnowflakeIcon size={18} />
-                <Text className="text-label" c="var(--color-ink)">
-                  Antes de acostarte · Bajar a nevera
-                </Text>
-              </Group>
-              <Title order={3} className={classes.subHeading}>
-                Para mañana ({tomorrow.day} · Semana {tomorrow.week})
-              </Title>
-            </Stack>
-          </Group>
+        <Stack gap="sm">
+          <Stack gap={2}>
+            <Group gap={6}>
+              <SnowflakeIcon size={16} />
+              <Text className="text-label" c="var(--color-ink)">
+                Antes de acostarte · Bajar a nevera
+              </Text>
+            </Group>
+            <Title order={3} className={classes.subHeading}>
+              Para mañana ({tomorrow.day} · Semana {tomorrow.week})
+            </Title>
+          </Stack>
 
           <SimpleGrid cols={{ base: 1, md: 2 }} spacing="sm">
             {MEAL_MOMENTS.map((moment) => {
@@ -308,14 +313,26 @@ export function TodayView({
                   <Box
                     key={moment}
                     className={classes.checkRow}
-                    style={{ cursor: "default" }}
+                    style={{ cursor: "default", alignItems: "center" }}
                   >
-                    <Stack gap={4} style={{ flex: 1 }}>
-                      <Group justify="space-between" gap="xs">
-                        <Text size="xs" fw={700} tt="uppercase" c="var(--color-ink-soft)">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={dish.image}
+                      alt=""
+                      className={classes.dishThumbSm}
+                      loading="lazy"
+                    />
+                    <Stack gap={3} style={{ flex: 1, minWidth: 0 }}>
+                      <Group justify="space-between" gap="xs" wrap="wrap">
+                        <Text
+                          size="xs"
+                          fw={700}
+                          tt="uppercase"
+                          c="var(--color-ink-soft)"
+                        >
                           {moment} · {dish.code}
                         </Text>
-                        <Badge color="grass" variant="light" size="sm">
+                        <Badge color="grass" variant="light" size="xs">
                           Directo a Ninja
                         </Badge>
                       </Group>
@@ -323,7 +340,7 @@ export function TodayView({
                         {dish.name}
                       </Text>
                       <Text size="xs" fw={600} c="var(--color-ink-soft)">
-                        No hace falta sacarlo esta noche. {dish.defrostMethod}
+                        No hace falta sacarlo esta noche.
                       </Text>
                     </Stack>
                   </Box>
@@ -351,20 +368,32 @@ export function TodayView({
                   >
                     {checked && <CheckIcon size={16} />}
                   </span>
-                  <Stack gap={3} style={{ flex: 1 }}>
-                    <Group justify="space-between" gap="xs">
-                      <Text size="xs" fw={700} tt="uppercase" c="var(--color-ink-soft)">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={dish.image}
+                    alt=""
+                    className={classes.dishThumbSm}
+                    loading="lazy"
+                  />
+                  <Stack gap={3} style={{ flex: 1, minWidth: 0 }}>
+                    <Group justify="space-between" gap="xs" wrap="wrap">
+                      <Text
+                        size="xs"
+                        fw={700}
+                        tt="uppercase"
+                        c="var(--color-ink-soft)"
+                      >
                         {moment} · {dish.code}
                       </Text>
                       <Badge
                         color={checked ? "grass" : stock > 0 ? "sky" : "sun"}
                         variant="light"
-                        size="sm"
+                        size="xs"
                       >
                         {checked
                           ? "Ya en nevera"
                           : stock > 0
-                            ? `Bajar a nevera (${stock} en cong.)`
+                            ? `Bajar (${stock} cong.)`
                             : "Bajar a nevera"}
                       </Badge>
                     </Group>

@@ -1,3 +1,5 @@
+import { existsSync, statSync } from "node:fs";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   batchBlocks,
@@ -71,5 +73,22 @@ describe("ruben-cocina catalog", () => {
     expect(getNextDaySlot(1, "Lunes")).toEqual({ week: 1, day: "Martes" });
     expect(getNextDaySlot(1, "Domingo")).toEqual({ week: 2, day: "Lunes" });
     expect(getNextDaySlot(2, "Domingo")).toEqual({ week: 1, day: "Lunes" });
+  });
+
+  it("provides a local optimized WebP photo for every single dish", () => {
+    for (const dish of dishes) {
+      expect(dish.image).toMatch(/^\/ruben\/cocina\/platos\/id\d{2}\.webp$/);
+      const filePath = path.join(
+        process.cwd(),
+        "public",
+        dish.image.replace(/^\//, "")
+      );
+      expect(existsSync(filePath), `Missing dish photo: ${dish.image}`).toBe(
+        true
+      );
+      const sizeBytes = statSync(filePath).size;
+      expect(sizeBytes).toBeGreaterThan(2_000);
+      expect(sizeBytes).toBeLessThan(200_000);
+    }
   });
 });

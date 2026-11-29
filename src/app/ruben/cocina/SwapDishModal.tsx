@@ -141,17 +141,26 @@ export function SwapDishModal({
                     onClick={() => onSelectDish(dish.id)}
                     className={modalClasses.swapOption}
                   >
-                    <Stack gap={2}>
-                      <Text fw={700} size="sm">
-                        {dish.code} · {dish.name}
-                      </Text>
-                      <Text size="xs" c="var(--color-ink-soft)" fw={600}>
-                        {dish.appliance} · {dish.origin}
-                      </Text>
-                    </Stack>
+                    <Box className={modalClasses.swapOptionMain}>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={dish.image}
+                        alt=""
+                        className={classes.dishThumbSm}
+                        loading="lazy"
+                      />
+                      <Stack gap={2} style={{ minWidth: 0 }}>
+                        <Text fw={700} size="sm">
+                          {dish.code} · {dish.name}
+                        </Text>
+                        <Text size="xs" c="var(--color-ink-soft)" fw={600}>
+                          {dish.appliance} · {dish.origin}
+                        </Text>
+                      </Stack>
+                    </Box>
                     {stock > 0 && (
-                      <Badge color="grass" variant="light">
-                        {stock} en cong.
+                      <Badge color="grass" variant="light" size="sm">
+                        {stock}
                       </Badge>
                     )}
                   </button>
@@ -172,16 +181,25 @@ export function SwapDishModal({
                     onClick={() => onSelectDish(dish.id)}
                     className={modalClasses.swapOption}
                   >
-                    <Stack gap={2}>
-                      <Text fw={700} size="sm">
-                        {dish.code} · {dish.name}
-                      </Text>
-                      <Text size="xs" c="var(--color-ink-soft)" fw={600}>
-                        {dish.moment} comodín · {dish.defrostMethod}
-                      </Text>
-                    </Stack>
-                    <Badge color={stock > 0 ? "grass" : "sun"} variant="light">
-                      {stock > 0 ? `${stock} en cong.` : "Comodín"}
+                    <Box className={modalClasses.swapOptionMain}>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={dish.image}
+                        alt=""
+                        className={classes.dishThumbSm}
+                        loading="lazy"
+                      />
+                      <Stack gap={2} style={{ minWidth: 0 }}>
+                        <Text fw={700} size="sm">
+                          {dish.code} · {dish.name}
+                        </Text>
+                        <Text size="xs" c="var(--color-ink-soft)" fw={600}>
+                          {dish.moment} comodín · {dish.defrostMethod}
+                        </Text>
+                      </Stack>
+                    </Box>
+                    <Badge color={stock > 0 ? "grass" : "sun"} variant="light" size="sm">
+                      {stock > 0 ? `${stock} cong.` : "Comodín"}
                     </Badge>
                   </button>
                 );
@@ -202,16 +220,25 @@ export function SwapDishModal({
                       onClick={() => onSelectDish(dish.id)}
                       className={modalClasses.swapOption}
                     >
-                      <Stack gap={2}>
-                        <Text fw={700} size="sm">
-                          {dish.code} · {dish.name}
-                        </Text>
-                        <Text size="xs" c="var(--color-ink-soft)" fw={600}>
-                          {dish.defrostMethod}
-                        </Text>
-                      </Stack>
-                      <Badge color="grass" variant="light">
-                        {stock} en cong.
+                      <Box className={modalClasses.swapOptionMain}>
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={dish.image}
+                          alt=""
+                          className={classes.dishThumbSm}
+                          loading="lazy"
+                        />
+                        <Stack gap={2} style={{ minWidth: 0 }}>
+                          <Text fw={700} size="sm">
+                            {dish.code} · {dish.name}
+                          </Text>
+                          <Text size="xs" c="var(--color-ink-soft)" fw={600}>
+                            {dish.defrostMethod}
+                          </Text>
+                        </Stack>
+                      </Box>
+                      <Badge color="grass" variant="light" size="sm">
+                        {stock} cong.
                       </Badge>
                     </button>
                   );

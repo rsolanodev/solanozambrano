@@ -70,7 +70,7 @@ export function ShoppingView({
   };
 
   return (
-    <Stack gap="lg">
+    <Stack gap="md">
       {/* Tip banner */}
       <Box className={classes.panelSoft}>
         <Text size="sm" fw={600} c="var(--color-ink)">
@@ -80,8 +80,12 @@ export function ShoppingView({
 
       {/* Section picker */}
       <Box className={classes.panel}>
-        <Stack gap="md">
-          <Group gap="xs" wrap="wrap" role="group" aria-label="Elegir lista de compra">
+        <Stack gap="sm">
+          <Box
+            className={classes.chipRail}
+            role="group"
+            aria-label="Elegir lista de compra"
+          >
             {shoppingSections.map((sec) => {
               const items = sec.groups.flatMap((g) => g.items);
               const done = items.filter(
@@ -104,7 +108,11 @@ export function ShoppingView({
                 >
                   <span>{sec.shortTitle}</span>
                   <Badge
-                    color={done === items.length && items.length > 0 ? "grass" : "sun"}
+                    color={
+                      done === items.length && items.length > 0
+                        ? "grass"
+                        : "sun"
+                    }
                     variant="light"
                     size="xs"
                   >
@@ -113,9 +121,9 @@ export function ShoppingView({
                 </button>
               );
             })}
-          </Group>
+          </Box>
 
-          <Stack gap={4}>
+          <Stack gap={2}>
             <Title order={2} className={classes.sectionHeading}>
               {activeSection.title}
             </Title>
@@ -158,7 +166,7 @@ export function ShoppingView({
                   }
                   className={classes.secondaryBtn}
                 >
-                  Desmarcar sección
+                  Desmarcar
                 </button>
               )}
             </Group>
@@ -189,7 +197,7 @@ export function ShoppingView({
           </Stack>
         </Box>
       ) : (
-        <Stack gap="md">
+        <Stack gap="sm">
           {activeSection.groups.map((group) => {
             const visibleItems = hideChecked
               ? group.items.filter((item) => !state.checkedShopping[item.id])
@@ -236,7 +244,7 @@ export function ShoppingView({
                           >
                             {checked && <CheckIcon size={16} />}
                           </span>
-                          <Stack gap={2} style={{ flex: 1 }}>
+                          <Stack gap={2} style={{ flex: 1, minWidth: 0 }}>
                             <Text
                               fw={700}
                               size="sm"
@@ -247,7 +255,11 @@ export function ShoppingView({
                               {item.label}
                             </Text>
                             {item.note && (
-                              <Text size="xs" fw={600} c="var(--color-ink-soft)">
+                              <Text
+                                size="xs"
+                                fw={600}
+                                c="var(--color-ink-soft)"
+                              >
                                 {item.note}
                               </Text>
                             )}
