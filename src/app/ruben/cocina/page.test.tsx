@@ -86,12 +86,12 @@ describe("RubenCocinaPage", () => {
     ).toBeNull();
   });
 
-  it("filters the 30 dishes in the Plan tab", async () => {
+  it("filters the 30 dishes in the Plan tab via compact selectors", async () => {
     const user = userEvent.setup();
     render(<RubenCocinaPage />);
 
     await user.click(screen.getByRole("tab", { name: /^plan$/i }));
-    await user.click(screen.getByRole("button", { name: /todos \(30\)/i }));
+    await user.selectOptions(screen.getByLabelText(/^vista$/i), "todos");
 
     const search = screen.getByRole("searchbox", {
       name: /buscar en el catálogo de platos/i,
@@ -102,6 +102,14 @@ describe("RubenCocinaPage", () => {
     expect(
       screen.queryByText("Lentejas estofadas con verduras y pavo")
     ).toBeNull();
+
+    // Clear and filter by Cocina + Bloque selectors
+    await user.click(screen.getByRole("button", { name: /limpiar filtros/i }));
+    await user.selectOptions(screen.getByLabelText(/^cocina$/i), "Venezolana");
+    await user.selectOptions(screen.getByLabelText(/^bloque$/i), "2");
+
+    expect(screen.getByText("Carne mechada venezolana")).toBeDefined();
+    expect(screen.queryByText("Asado negro sin alcohol")).toBeNull();
   });
 
   it("tracks batch cooking steps, starts a timer, and loads a block to the freezer", async () => {

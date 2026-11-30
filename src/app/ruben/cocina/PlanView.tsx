@@ -21,6 +21,7 @@ import {
 import classes from "./cocina.module.css";
 
 type PlanScope = "semana-1" | "semana-2" | "comodines" | "todos";
+type StockFilter = "all" | "stocked";
 
 type PlanViewProps = {
   state: CocinaState;
@@ -41,14 +42,15 @@ export function PlanView({ state, onOpenDish }: PlanViewProps) {
   const [query, setQuery] = useState("");
   const [originFilter, setOriginFilter] = useState<"Todas" | MealOrigin>("Todas");
   const [blockFilter, setBlockFilter] = useState<BlockId | "all">("all");
-  const [onlyStocked, setOnlyStocked] = useState(false);
+  const [stockFilter, setStockFilter] = useState<StockFilter>("all");
 
-  const hasFilters =
-    query.trim().length > 0 ||
-    originFilter !== "Todas" ||
-    blockFilter !== "all" ||
-    onlyStocked ||
-    scope === "todos";
+  const activeFilterCount =
+    (originFilter !== "Todas" ? 1 : 0) +
+    (blockFilter !== "all" ? 1 : 0) +
+    (stockFilter === "stocked" ? 1 : 0) +
+    (query.trim().length > 0 ? 1 : 0);
+
+  const hasFilters = activeFilterCount > 0 || scope === "todos";
 
   const matchesFilters = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -62,7 +64,7 @@ export function PlanView({ state, onOpenDish }: PlanViewProps) {
       if (blockFilter !== "all" && dish.blockId !== blockFilter) {
         return false;
       }
-      if (onlyStocked && getFreezerPortions(state, dish.id) === 0) {
+      if (stockFilter === "stocked" && getFreezerPortions(state, dish.id) === 0) {
         return false;
       }
       if (q.length > 0) {
@@ -78,7 +80,7 @@ export function PlanView({ state, onOpenDish }: PlanViewProps) {
       }
       return true;
     };
-  }, [query, originFilter, blockFilter, onlyStocked, state]);
+  }, [query, originFilter, blockFilter, stockFilter, state]);
 
   const filteredList = useMemo(() => {
     let base: Dish[] = dishes;
@@ -91,45 +93,43 @@ export function PlanView({ state, onOpenDish }: PlanViewProps) {
   const weekNumber: 1 | 2 | null =
     scope === "semana-1" ? 1 : scope === "semana-2" ? 2 : null;
 
+  const clearFilters = () => {
+    setQuery("");
+    setOriginFilter("Todas");
+    setBlockFilter("all");
+    setStockFilter("all");
+  };
+
   return (
     <Stack gap="md">
       <Box className={classes.panel}>
         <Stack gap="sm">
-          <Stack gap={2}>
-            <Text className="text-label" c="var(--color-coral-strong)">
-              Plan quincenal sin repetir
-            </Text>
-            <Title order={2} className={classes.sectionHeading}>
-              30 platos listos para congelar
-            </Title>
-          </Stack>
+          <Group justify="space-between" align="flex-end" wrap="wrap" gap="xs">
+            <Stack gap={2}>
+              <Text className="text-label" c="var(--color-coral-strong)">
+                Plan quincenal sin repetir
+              </Text>
+              <Title order={2} className={classes.sectionHeading}>
+                30 platos listos para congelar
+              </Title>
+            </Stack>
 
-          <Box
-            className={classes.chipRail}
-            role="group"
-            aria-label="Elegir vista del plan"
-          >
-            {(
-              [
-                { id: "semana-1", label: "Semana 1 (14)" },
-                { id: "semana-2", label: "Semana 2 (14)" },
-                { id: "comodines", label: "Comodines (2)" },
-                { id: "todos", label: "Todos (30)" },
-              ] as const
-            ).map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                aria-pressed={scope === item.id}
-                onClick={() => setScope(item.id)}
-                className={`${classes.filterChip} ${
-                  scope === item.id ? classes.filterChipActive : ""
-                }`}
-              >
-                {item.label}
-              </button>
-            ))}
-          </Box>
+            {activeFilterCount > 0 && (
+              <Group gap="xs" align="center">
+                <Badge color="sun" variant="light" size="sm">
+                  {filteredList.length} platos
+                </Badge>
+                <button
+                  type="button"
+                  onClick={clearFilters}
+                  className={classes.secondaryBtn}
+                  style={{ minHeight: 36, padding: "4px 12px", fontSize: 12.5 }}
+                >
+                  Limpiar filtros
+                </button>
+              </Group>
+            )}
+          </Group>
 
           <input
             type="search"
@@ -140,67 +140,90 @@ export function PlanView({ state, onOpenDish }: PlanViewProps) {
             className={classes.searchInput}
           />
 
-          <Stack gap={6}>
-            <Box
-              className={classes.chipRail}
-              role="group"
-              aria-label="Filtrar por cocina"
-            >
-              {ORIGINS.map((origin) => (
-                <button
-                  key={origin}
-                  type="button"
-                  aria-pressed={originFilter === origin}
-                  onClick={() => setOriginFilter(origin)}
-                  className={`${classes.filterChip} ${
-                    originFilter === origin ? classes.filterChipActive : ""
-                  }`}
-                >
-                  {origin === "Todas" ? "Todas las cocinas" : origin}
-                </button>
-              ))}
+          <Box className={classes.filterSelectGrid}>
+            <Box className={classes.selectField}>
+              <label htmlFor="plan-scope-select" className={classes.selectLabel}>
+                Vista
+              </label>
+              <select
+                id="plan-scope-select"
+                value={scope}
+                onChange={(event) => setScope(event.target.value as PlanScope)}
+                className={classes.selectControl}
+              >
+                <option value="semana-1">Semana 1 (14)</option>
+                <option value="semana-2">Semana 2 (14)</option>
+                <option value="comodines">Comodines (2)</option>
+                <option value="todos">Todos (30)</option>
+              </select>
             </Box>
 
-            <Box
-              className={classes.chipRail}
-              role="group"
-              aria-label="Filtrar por bloque y stock"
-            >
-              <button
-                type="button"
-                aria-pressed={blockFilter === "all"}
-                onClick={() => setBlockFilter("all")}
-                className={`${classes.filterChip} ${
-                  blockFilter === "all" ? classes.filterChipActive : ""
+            <Box className={classes.selectField}>
+              <label htmlFor="plan-origin-select" className={classes.selectLabel}>
+                Cocina
+              </label>
+              <select
+                id="plan-origin-select"
+                value={originFilter}
+                onChange={(event) =>
+                  setOriginFilter(event.target.value as "Todas" | MealOrigin)
+                }
+                className={`${classes.selectControl} ${
+                  originFilter !== "Todas" ? classes.selectControlActive : ""
                 }`}
               >
-                Todos los bloques
-              </button>
-              {([1, 2, 3, 4] as const).map((b) => (
-                <button
-                  key={b}
-                  type="button"
-                  aria-pressed={blockFilter === b}
-                  onClick={() => setBlockFilter(b)}
-                  className={`${classes.filterChip} ${
-                    blockFilter === b ? classes.filterChipActive : ""
-                  }`}
-                >
-                  Bloque {b}
-                </button>
-              ))}
-              <button
-                type="button"
-                aria-pressed={onlyStocked}
-                onClick={() => setOnlyStocked((prev) => !prev)}
-                className={`${classes.filterChip} ${
-                  onlyStocked ? classes.filterChipActive : ""
-                }`}
-              >
-                Solo en congelador
-              </button>
+                {ORIGINS.map((origin) => (
+                  <option key={origin} value={origin}>
+                    {origin === "Todas" ? "Todas" : origin}
+                  </option>
+                ))}
+              </select>
             </Box>
-          </Stack>
+
+            <Box className={classes.selectField}>
+              <label htmlFor="plan-block-select" className={classes.selectLabel}>
+                Bloque
+              </label>
+              <select
+                id="plan-block-select"
+                value={String(blockFilter)}
+                onChange={(event) => {
+                  const val = event.target.value;
+                  setBlockFilter(
+                    val === "all" ? "all" : (Number(val) as BlockId)
+                  );
+                }}
+                className={`${classes.selectControl} ${
+                  blockFilter !== "all" ? classes.selectControlActive : ""
+                }`}
+              >
+                <option value="all">Todos</option>
+                <option value="1">Bloque 1</option>
+                <option value="2">Bloque 2</option>
+                <option value="3">Bloque 3</option>
+                <option value="4">Bloque 4</option>
+              </select>
+            </Box>
+
+            <Box className={classes.selectField}>
+              <label htmlFor="plan-stock-select" className={classes.selectLabel}>
+                Congelador
+              </label>
+              <select
+                id="plan-stock-select"
+                value={stockFilter}
+                onChange={(event) =>
+                  setStockFilter(event.target.value as StockFilter)
+                }
+                className={`${classes.selectControl} ${
+                  stockFilter === "stocked" ? classes.selectControlActive : ""
+                }`}
+              >
+                <option value="all">Todos</option>
+                <option value="stocked">Solo con stock</option>
+              </select>
+            </Box>
+          </Box>
         </Stack>
       </Box>
 
@@ -307,12 +330,7 @@ export function PlanView({ state, onOpenDish }: PlanViewProps) {
             <button
               type="button"
               className={classes.secondaryBtn}
-              onClick={() => {
-                setQuery("");
-                setOriginFilter("Todas");
-                setBlockFilter("all");
-                setOnlyStocked(false);
-              }}
+              onClick={clearFilters}
             >
               Limpiar filtros
             </button>
