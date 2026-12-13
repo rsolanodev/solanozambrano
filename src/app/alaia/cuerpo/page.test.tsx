@@ -40,6 +40,14 @@ describe("BodyPage", () => {
     expect(document.querySelector("video")).toBeNull();
   });
 
+  it("links to the MrPotato game", () => {
+    render(<BodyPage />);
+
+    expect(
+      screen.getByRole("link", { name: "Jugar con MrPotato" })
+    ).toHaveAttribute("href", "/alaia/cuerpo/juego");
+  });
+
   it("keeps the catalog order instead of the alphabetical one", () => {
     render(<BodyPage />);
 

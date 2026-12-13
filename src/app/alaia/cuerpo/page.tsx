@@ -16,6 +16,7 @@ import { Marker } from "@/components/Marker";
 import { PageDoodles } from "@/components/PageDoodles";
 import BodyCard from "./BodyCard";
 import BodyPlayer from "./BodyPlayer";
+import FaceGameCard from "./FaceGameCard";
 import { ChevronRightIcon } from "../icons";
 import { useAlaiaPlayer } from "../useAlaiaPlayer";
 import classes from "./body.module.css";
@@ -47,9 +48,12 @@ export default function BodyPage() {
               Mi <Marker>cuerpo</Marker>
             </Title>
             <Text component="p" className={classes.intro}>
-              Toca una parte para ver su dibujo y aprender su signo.
+              Toca una parte para ver su dibujo y aprender su signo. También
+              puedes jugar con MrPotato.
             </Text>
           </Box>
+
+          <FaceGameCard />
 
           <SimpleGrid
             cols={{ base: 2, sm: 3, lg: 4 }}

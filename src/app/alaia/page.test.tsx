@@ -35,6 +35,7 @@ describe("AlaiaLauncherPage", () => {
     expect(screen.getByText("Sonidos reales")).toBeInTheDocument();
     expect(screen.getByText("14 partes")).toBeInTheDocument();
     expect(screen.getByText("Dibujos")).toBeInTheDocument();
+    expect(screen.getByText("Juego")).toBeInTheDocument();
     expect(screen.getAllByText("Signos LSE")).toHaveLength(2);
 
     expect(
@@ -42,6 +43,9 @@ describe("AlaiaLauncherPage", () => {
     ).toBeInTheDocument();
     expect(
       screen.getByText(/descubre las partes del cuerpo/i)
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/completar la cara de mrpotato/i)
     ).toBeInTheDocument();
   });
 

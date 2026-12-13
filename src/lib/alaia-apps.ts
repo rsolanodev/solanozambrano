@@ -38,12 +38,13 @@ export const alaiaApps: AlaiaApp[] = [
     name: "Mi cuerpo",
     href: "/alaia/cuerpo",
     description:
-      "Descubre las partes del cuerpo y cómo se dicen en lengua de signos. Sin prisa, tocando y mirando.",
+      "Descubre las partes del cuerpo y cómo se dicen en lengua de signos. También puedes jugar a completar la cara de MrPotato.",
     logo: "cuerpo",
     chips: [
       { label: `${alaiaBodyPartCount} partes`, color: "grass" },
       { label: "Dibujos", color: "sun" },
       { label: "Signos LSE", color: "sky" },
+      { label: "Juego", color: "coral" },
     ],
   },
 ];

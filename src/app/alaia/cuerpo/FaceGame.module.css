@@ -1,0 +1,690 @@
+.main {
+  position: relative;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+}
+
+.shell {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  min-height: 100dvh;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: calc(12px + env(safe-area-inset-top));
+  padding-bottom: calc(10px + env(safe-area-inset-bottom));
+}
+
+.topbar {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.counter {
+  height: 34px;
+  padding-inline: 13px;
+  border: 2px solid color-mix(in srgb, var(--color-sun) 55%, var(--color-line));
+  background-color: var(--color-sun-soft);
+  color: var(--color-ink);
+  font-family: var(--font-text);
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+
+.hero {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  text-align: center;
+}
+
+.heroLabel {
+  display: none;
+}
+
+.title.title {
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 8vw, 2.8rem);
+  font-weight: 400;
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+}
+
+.lead {
+  display: none;
+  max-width: 460px;
+  color: var(--color-ink-soft);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.progress {
+  display: flex;
+  gap: 5px;
+  margin-top: 4px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border: 2px solid var(--color-line);
+  border-radius: var(--radius-full);
+  background-color: var(--color-paper);
+}
+
+.dotDone {
+  border-color: var(--color-grass);
+  background-color: var(--color-grass);
+}
+
+.dotCurrent {
+  border-color: var(--color-coral-strong);
+  background-color: var(--color-sun);
+  box-shadow: 0 0 0 3px var(--color-sun-soft);
+}
+
+.game {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.promptArea {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  text-align: center;
+}
+
+.pieceTitle.pieceTitle {
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 7vw, 2.3rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.promptText {
+  max-width: 340px;
+  color: var(--color-ink-soft);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.stageArea {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+  align-items: center;
+  justify-content: center;
+}
+
+.stageShell {
+  position: relative;
+  width: auto;
+  height: min(56vh, 480px, calc((100vw - 32px) * 1.5));
+  height: min(56dvh, 480px, calc((100vw - 32px) * 1.5));
+  max-width: 100%;
+  padding: 5px;
+  border: 2px solid var(--color-line);
+  border-radius: 34px;
+  background-color: var(--color-sky-soft);
+  background-image:
+    radial-gradient(
+      circle at 18% 14%,
+      color-mix(in srgb, var(--color-coral-soft) 75%, transparent),
+      transparent 30%
+    ),
+    radial-gradient(
+      circle at 84% 86%,
+      color-mix(in srgb, var(--color-grass) 20%, transparent),
+      transparent 30%
+    );
+  box-shadow: var(--shadow-media);
+  aspect-ratio: 2 / 3;
+}
+
+.stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 28px;
+  background-color: color-mix(
+    in srgb,
+    var(--color-paper) 76%,
+    var(--color-sky-soft)
+  );
+}
+
+.figure {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 12px 18px rgba(93, 0, 69, 0.14));
+}
+
+.stageSun {
+  position: absolute;
+  top: -10px;
+  left: -8px;
+  z-index: 2;
+  width: 38px;
+  height: 38px;
+  color: var(--color-sun);
+  pointer-events: none;
+  transform: rotate(-10deg);
+}
+
+.stageSparkle {
+  position: absolute;
+  right: -8px;
+  bottom: -6px;
+  z-index: 2;
+  width: 30px;
+  height: 30px;
+  color: var(--color-grass);
+  pointer-events: none;
+  transform: rotate(10deg);
+}
+
+.target {
+  position: absolute;
+  z-index: 3;
+  display: grid;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 4px;
+  place-items: center;
+  border: 2px dashed color-mix(in srgb, var(--color-sky) 55%, var(--color-line));
+  border-radius: var(--radius-full);
+  background-color: color-mix(in srgb, var(--color-sky-soft) 60%, transparent);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--color-sun) 16%, transparent);
+  cursor: pointer;
+  touch-action: manipulation;
+  transform: translate(-50%, -50%);
+  animation: target-glow 2.4s ease-in-out infinite;
+}
+
+.target:hover,
+.target:focus-visible {
+  border-color: var(--color-sky);
+  outline: 3px solid var(--color-coral-strong);
+  outline-offset: 3px;
+  background-color: var(--color-sky-soft);
+}
+
+.targetSelected {
+  border-color: var(--color-sky);
+  background-color: var(--color-sky-soft);
+  box-shadow: 0 0 0 7px color-mix(in srgb, var(--color-sky) 18%, transparent);
+}
+
+.targetWhileDragging {
+  pointer-events: none;
+}
+
+.ghost {
+  width: 92%;
+  height: 92%;
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.sparkleBurst {
+  position: absolute;
+  top: 7%;
+  right: 5%;
+  z-index: 4;
+  width: 34px;
+  height: 34px;
+  color: var(--color-grass);
+  pointer-events: none;
+  animation: sparkle-in 700ms ease-out both;
+}
+
+.trayArea {
+  flex: 0 0 auto;
+}
+
+.tray {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border: 2px dashed color-mix(in srgb, var(--color-coral) 35%, var(--color-line));
+  border-radius: 24px;
+  background-color: color-mix(
+    in srgb,
+    var(--color-sun-soft) 55%,
+    var(--color-paper)
+  );
+}
+
+.pieceButton {
+  position: relative;
+  z-index: 5;
+  display: grid;
+  width: 92px;
+  height: 92px;
+  flex: 0 0 auto;
+  padding: 6px;
+  place-items: center;
+  border: 0;
+  border-radius: 24px;
+  background: none;
+  box-shadow: none;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.pieceButton::before {
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--color-sun-soft) 95%, transparent),
+    transparent 70%
+  );
+  content: "";
+  opacity: 0.7;
+  transition:
+    background-color 180ms ease,
+    opacity 180ms ease,
+    transform 180ms ease;
+}
+
+.pieceButton:hover::before {
+  opacity: 1;
+}
+
+.pieceButton:focus-visible {
+  outline: 3px solid var(--color-coral-strong);
+  outline-offset: 4px;
+}
+
+.pieceSelected::before {
+  background: radial-gradient(
+    circle,
+    var(--color-sky-soft),
+    transparent 70%
+  );
+  opacity: 1;
+  transform: scale(1.06);
+}
+
+.pieceDragging {
+  z-index: 30;
+  cursor: grabbing;
+}
+
+.pieceDragging::before {
+  opacity: 0.45;
+}
+
+.piece {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  filter: drop-shadow(0 7px 10px rgba(93, 0, 69, 0.18));
+}
+
+.trayCopy {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  text-align: left;
+}
+
+.pieceName.pieceName {
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 400;
+  line-height: 1.05;
+}
+
+.hint {
+  color: var(--color-ink-soft);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.signBlock {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  margin-top: 2px;
+}
+
+.signButton.signButton {
+  min-height: 44px;
+  border: 2px solid color-mix(in srgb, var(--color-sky) 28%, var(--color-line));
+  background-color: var(--color-sky-soft);
+  color: var(--color-ink);
+  box-shadow: var(--shadow-action);
+}
+
+.signButton.signButton:hover {
+  border-color: var(--color-sky);
+  background-color: color-mix(
+    in srgb,
+    var(--color-sky-soft) 70%,
+    var(--color-sky)
+  );
+  color: var(--color-ink);
+}
+
+.signCard {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px;
+  border: 2px solid color-mix(in srgb, var(--color-sky) 30%, var(--color-line));
+  border-radius: 18px;
+  background-color: var(--color-sky-soft);
+}
+
+.signImage {
+  width: 64px;
+  height: 64px;
+  flex: 0 0 auto;
+  border-radius: 12px;
+  background-color: #ffffff;
+  object-fit: contain;
+}
+
+.signCaption {
+  color: var(--color-ink);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.signNote {
+  margin-top: 2px;
+  color: var(--color-ink-soft);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.completeTitle.completeTitle {
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 7vw, 2.4rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.completeText {
+  max-width: 320px;
+  color: var(--color-ink-soft);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.actionsArea {
+  flex: 0 0 auto;
+}
+
+.completeActions {
+  display: flex;
+  width: 100%;
+  gap: 8px;
+}
+
+.completeButton.completeButton,
+.backButton.backButton {
+  min-height: 48px;
+  flex: 1 1 0;
+  padding-inline: 10px;
+  font-size: 13px;
+}
+
+.completeButton.completeButton {
+  background-color: var(--color-coral-strong);
+  box-shadow: var(--shadow-action);
+  color: var(--color-paper);
+}
+
+.completeButton.completeButton:hover {
+  background-color: var(--color-coral-dark);
+  color: var(--color-paper);
+}
+
+.backButton.backButton {
+  border: 2px solid var(--color-line);
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+}
+
+.backButton.backButton:hover {
+  border-color: var(--color-ink);
+  background-color: var(--color-sun-soft);
+  color: var(--color-ink);
+}
+
+.footer {
+  display: flex;
+  flex: 0 0 auto;
+  justify-content: center;
+  padding-top: 2px;
+}
+
+.creditsLink.creditsLink {
+  min-height: 40px;
+  border: 2px solid var(--color-line);
+  background-color: var(--color-paper);
+  box-shadow: var(--shadow-action);
+  color: var(--color-ink);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.creditsLink.creditsLink:hover {
+  border-color: var(--color-ink);
+  background-color: var(--color-sun-soft);
+  color: var(--color-ink);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@keyframes target-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 5px color-mix(in srgb, var(--color-sun) 16%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 10px
+      color-mix(in srgb, var(--color-sun) 10%, transparent);
+  }
+}
+
+@keyframes sparkle-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.4) rotate(-20deg);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.1) rotate(6deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0);
+  }
+}
+
+@media (max-width: 799px) {
+  .stageAreaSignOpen .stageShell {
+    height: min(44vh, 380px, calc((100vw - 32px) * 1.5));
+    height: min(44dvh, 380px, calc((100vw - 32px) * 1.5));
+  }
+}
+
+@media (min-width: 800px) {
+  .shell {
+    gap: 12px;
+    padding-top: calc(20px + env(safe-area-inset-top));
+    padding-bottom: calc(16px + env(safe-area-inset-bottom));
+  }
+
+  .hero {
+    gap: 2px;
+  }
+
+  .heroLabel {
+    display: block;
+  }
+
+  .title.title {
+    font-size: clamp(3rem, 5vw, 4.2rem);
+  }
+
+  .lead {
+    display: block;
+  }
+
+  .progress {
+    margin-top: 4px;
+  }
+
+  .game {
+    display: grid;
+    flex: 1 1 auto;
+    grid-template-columns: auto 340px;
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      "stage prompt"
+      "stage tray";
+    align-items: start;
+    justify-content: center;
+    gap: 12px 48px;
+  }
+
+  .promptArea {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .pieceTitle.pieceTitle {
+    font-size: clamp(2rem, 3vw, 2.6rem);
+  }
+
+  .promptText {
+    max-width: 320px;
+    font-size: 14px;
+  }
+
+  .stageArea {
+    grid-area: stage;
+    min-height: 0;
+  }
+
+  .stageShell {
+    width: auto;
+    height: min(64vh, 600px);
+    height: min(64dvh, 600px);
+  }
+
+  .trayArea,
+  .actionsArea {
+    grid-area: tray;
+    align-self: start;
+  }
+
+  .tray {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 12px;
+  }
+
+  .pieceButton {
+    width: 112px;
+    height: 112px;
+    align-self: center;
+  }
+
+  .trayCopy {
+    width: 100%;
+  }
+
+  .pieceName.pieceName {
+    font-size: 1.7rem;
+  }
+
+  .hint {
+    font-size: 12px;
+  }
+
+  .signImage {
+    width: 76px;
+    height: 76px;
+  }
+
+  .completeActions {
+    flex-direction: column;
+  }
+
+  .completeButton.completeButton,
+  .backButton.backButton {
+    width: 100%;
+    min-height: 52px;
+    font-size: 14px;
+  }
+
+  .completeText {
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .target,
+  .sparkleBurst,
+  .pieceButton::before {
+    animation: none;
+    transition: none;
+  }
+}

@@ -2,7 +2,7 @@
 
 Guía de referencia para trabajar en **SolanoZambrano**, la web familiar de los Solano Zambrano. Reúne un selector de perfiles y un espacio propio para cada miembro de la familia. El tono es cálido y cuidado; la interfaz es Mobile-First y visual.
 
-Estado actual: el espacio de **Alaia** (`/alaia`) cuenta con **Animales** y **Mi cuerpo**, y el espacio de **Rubén** (`/ruben`) cuenta con **Cocina familiar** (`/ruben/cocina`). Los demás perfiles aparecen como “Muy pronto”.
+Estado actual: el espacio de **Alaia** (`/alaia`) cuenta con **Animales** y **Mi cuerpo**, que incluye el juego de MrPotato, y el espacio de **Rubén** (`/ruben`) cuenta con **Cocina familiar** (`/ruben/cocina`). Los demás perfiles aparecen como “Muy pronto”.
 
 ---
 
@@ -26,7 +26,7 @@ Cómo leer la tabla:
 ### Alaia y la Lengua de Signos Española (LSE)
 
 - Alaia es sorda; la LSE es parte central de su espacio, no decoración.
-- Cada animal y cada parte del cuerpo incluye el signo de la Fundación CNSE: en Animales se abre con “Ver signo LSE” y en Mi cuerpo alterna con “Ver dibujo”.
+- Cada animal y cada parte del cuerpo incluye el signo de la Fundación CNSE: en Animales se abre con “Ver signo LSE” y en Mi cuerpo alterna con “Ver dibujo”. El juego de MrPotato muestra el signo de la pieza actual bajo demanda; el sombrero es un extra sin signo CNSE.
 - Ningún contenido debe depender solo del sonido: si algo se explica con audio, debe tener equivalente visual (imagen, signo, texto o estado visible).
 - El audio nunca suena sin un toque. El vídeo va mudo y en bucle. Mi cuerpo no reproduce audio ni vídeo.
 - La familia está aprendiendo LSE: mantén el vocabulario visible y correcto, usa “LSE” (no “lenguaje de señas”) y no inventes signos. Si un signo no existe en la fuente CNSE, avisa y propón alternativas.
@@ -65,6 +65,7 @@ Cómo leer la tabla:
 | `/alaia/animales` | Cuadrícula de 22 animales | Activo |
 | `/alaia/animales/creditos` | Fuentes y licencias de Animales | Activo |
 | `/alaia/cuerpo` | Cuadrícula de 14 partes del cuerpo | Activo |
+| `/alaia/cuerpo/juego` | Juego de MrPotato | Activo |
 | `/alaia/cuerpo/creditos` | Fuentes y licencias de Mi cuerpo | Activo |
 
 El catálogo de animales tiene 22 animales: 9 de granja, 4 mascotas y 9 salvajes. El catálogo de Mi cuerpo tiene 14 partes, de la cabeza a los pies; `culo`, `pene` y `vulva` quedan fuera de esta entrega.
@@ -79,6 +80,8 @@ El catálogo de animales tiene 22 animales: 9 de granja, 4 mascotas y 9 salvajes
 - `src/lib/alaia-apps.ts`: apps del launcher de Alaia, con logo, descripción y chips por app.
 - `src/lib/alaia-animals.json`: fuente de verdad de animales, medios y créditos. `alaia-animals.ts` expone los tipos y helpers.
 - `src/lib/alaia-body.json`: fuente de verdad de las 14 partes del cuerpo, dibujos, signos y créditos. `alaia-body.ts` expone `BodyPart`, `BodyGroup`, `alaiaBodyParts`, `alaiaBodyPartCount`, `getBodyPart` y `bodyPartActionLabel`.
+- `src/lib/alaia-face-game.ts`: fuente de verdad del juego de MrPotato. Define las siete rondas individuales, sus coordenadas, sus zonas de destino, los signos reutilizados y el helper `isDropOnFace`.
+- `src/app/alaia/cuerpo/FaceGame.tsx`, `MrPotatoParts.tsx` y `FaceGameCard.tsx`: tablero a pantalla completa, figura completa (patata marrón, brazos, piernas, guantes, zapatos y sombrero), piezas SVG, tarjeta de invitación y ruta `/alaia/cuerpo/juego`. La paleta local de la ilustración (marrón, negro, rojo, naranja, blanco y azul) no se usa en la interfaz; el SVG es propio y toma como referencia visual el icono Tango GPL de Wikimedia Commons.
 - `src/app/alaia/useAlaiaPlayer.ts` y `src/app/alaia/useDialogFocus.ts`: apertura, historial, scroll, foco y teclado compartidos por Animales y Mi cuerpo. Las vistas siguen siendo independientes.
 - `src/app`: rutas del App Router. Cada pantalla tiene su CSS Module al lado.
 - `src/components`: piezas compartidas (`BrandMark`, `BackButton`, `Marker`, `PageDoodles`, `CrayonDoodles`).
@@ -105,6 +108,8 @@ FFMPEG=/ruta/a/ffmpeg node scripts/build-alaia-body-media.mjs --only=nariz,dient
 ```
 
 Los tests de `src/lib/alaia-body.test.ts` verifican que los 28 assets existen, tienen el formato correcto y respetan su tamaño.
+
+El juego de MrPotato no añade medios: reutiliza los signos CNSE de `ojo`, `oreja`, `nariz` y `boca`, y dibuja la figura completa y las siete piezas con SVG. Sus pruebas viven en `src/lib/alaia-face-game.test.ts` y `src/app/alaia/cuerpo/FaceGame.test.tsx`.
 
 ---
 

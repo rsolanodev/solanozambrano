@@ -319,7 +319,8 @@ Dos familias, disponibles vía `next/font`:
 | `/alaia` | Launcher de Alaia | Back + hero + grid 1/2 de apps |
 | `/alaia/animales` | Cuadrícula de animales | Back + hero + grid 2/3/4 |
 | `/alaia/animales/creditos` | Créditos de Animales | Back + hero + grid de fuentes |
-| `/alaia/cuerpo` | Cuadrícula de Mi cuerpo | Back + hero + grid 2/3/4 |
+| `/alaia/cuerpo` | Cuadrícula de Mi cuerpo | Back + hero + tarjeta de juego + grid 2/3/4 |
+| `/alaia/cuerpo/juego` | Juego de MrPotato | Escenario 2:3 a pantalla completa + pieza |
 | `/alaia/cuerpo/creditos` | Créditos de Mi cuerpo | Back + hero + grid de fuentes |
 | Reproductor | Overlay de animal | Marco de medios + detalles + controles |
 | Detalle de parte | Overlay de Mi cuerpo | Marco dibujo/signo + indicación + flechas |
